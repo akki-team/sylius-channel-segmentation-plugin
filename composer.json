@@ -1,4 +1,6 @@
 {
+    "name": "akki-team/sylius-user-pools-plugin",
+    "description": "A plugin to add user pools handling.",
     "type": "sylius-plugin",
     "keywords": [
         "sylius",
@@ -53,8 +55,8 @@
     },
     "autoload": {
         "psr-4": {
-            "Acme\\SyliusExamplePlugin\\": "src/",
-            "Tests\\Acme\\SyliusExamplePlugin\\": "tests/"
+            "AkkiTeam\\SyliusUserPoolsPlugin\\": "src/",
+            "Tests\\AkkiTeam\\SyliusUserPoolsPlugin\\": "tests/"
         }
     },
     "autoload-dev": {
