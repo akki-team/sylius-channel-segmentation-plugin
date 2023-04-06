@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace AkkiTeam\SyliusUserPoolsPlugin;
 
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\HttpKernel\Kernel as BaseKernel;
