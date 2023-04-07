@@ -7,7 +7,7 @@ namespace AkkiTeam\SyliusUserPoolsPlugin;
 use Sylius\Bundle\CoreBundle\Application\SyliusPluginTrait;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
-final class AkkiTeamUserPoolsPlugin extends Bundle
+final class AkkiTeamSyliusUserPoolsPlugin extends Bundle
 {
     use SyliusPluginTrait;
 
