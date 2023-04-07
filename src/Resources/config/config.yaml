@@ -1,0 +1,13 @@
+sylius_resource:
+    # Override default settings
+    #settings:
+
+    # Configure your resources
+    resources:
+        app.user_pool:
+            driver: doctrine/orm
+            classes:
+                model: AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPool
+                interface: AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPoolInterface
+                repository: App\Repository\UserPool\UserPoolRepository
+                form: App\UserPool\Form\UserPoolType
