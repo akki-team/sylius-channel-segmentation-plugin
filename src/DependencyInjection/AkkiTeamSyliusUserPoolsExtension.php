@@ -11,7 +11,7 @@ use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Loader\XmlFileLoader;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 
-final class SyliusUserPoolsExtension extends Extension
+final class AkkiTeamSyliusUserPoolsExtension extends Extension
 {
     /**
      * @psalm-suppress UnusedVariable
