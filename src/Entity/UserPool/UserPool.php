@@ -78,7 +78,7 @@ class UserPool implements UserPoolInterface, ResourceInterface
         }
     }
 
-    public function removeChannel(ChannelInterface $channel): self
+    public function removeChannel(ChannelInterface $channel): void
     {
         if ($this->channels->contains($channel)) {
             $this->channels->removeElement($channel);
