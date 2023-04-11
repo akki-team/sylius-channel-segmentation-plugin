@@ -28,12 +28,15 @@ class UserPool implements UserPoolInterface, ResourceInterface
     protected ?string $name;
 
     /**
-     * @ORM\OneToMany(targetEntity="App\Entity\Channel\Channel", mappedBy="userPool")
+     * @ORM\OneToMany(
+     *     targetEntity="AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel\ChannelInterface",
+     *     mappedBy="userPool"
+     * )
      */
     protected Collection $channels;
 
     /**
-     * @ORM\OneToMany(targetEntity="App\Entity\User\ShopUser", mappedBy="userPool")
+     * @ORM\OneToMany(targetEntity="AkkiTeam\SyliusUserPoolsPlugin\Entity\User\ShopUserInterface", mappedBy="userPool")
      */
     protected Collection $users;
 
