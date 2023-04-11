@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+namespace AkkiTeam\SyliusUserPoolsPlugin\Repository\User;
+
+use AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPoolInterface;
+use Sylius\Bundle\UserBundle\Doctrine\ORM\UserRepository as BaseUserRepository;
+use Sylius\Component\User\Model\UserInterface;
+
+class ShopUserRepository extends BaseUserRepository implements ShopUserRepositoryInterface
+{
+    public function findOneByEmailWithinUserPool(string $email, UserPoolInterface $userPool): ?UserInterface
+    {
+        return $this->createQueryBuilder('o')
+            ->andWhere('o.emailCanonical = :email')
+            ->andWhere('o.userPool = :userPool')
+            ->setParameter('email', $email)
+            ->setParameter('userPool', $userPool)
+            ->getQuery()
+            ->getOneOrNullResult()
+            ;
+    }
+
+    public function findOneByUsernameCanonicalWithinUserPool(
+        string $usernameCanonical,
+        UserPoolInterface $userPool
+    ): ?UserInterface {
+        return $this->createQueryBuilder('o')
+            ->andWhere('o.usernameCanonical = :usernameCanonical')
+            ->andWhere('o.userPool = :userPool')
+            ->setParameter('usernameCanonical', $usernameCanonical)
+            ->setParameter('userPool', $userPool)
+            ->getQuery()
+            ->getOneOrNullResult()
+            ;
+    }
+}
