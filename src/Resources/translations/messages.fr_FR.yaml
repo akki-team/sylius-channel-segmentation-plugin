@@ -1,0 +1,17 @@
+sylius:
+    form:
+        channel:
+            user_pool: Pool d'utilisateurs
+
+akki_team:
+    ui:
+        user_pool: Pool d'utilisateurs
+        user_pools: Pools d'utilisateurs
+        new_user_pool: Créer un pool d'utilisateurs
+        edit_user_pool: Éditer le pool d'utilisateurs
+        channels: Canaux
+    menu:
+        admin:
+            main:
+                additional:
+                    user_pools: Pools d'utilisateurs

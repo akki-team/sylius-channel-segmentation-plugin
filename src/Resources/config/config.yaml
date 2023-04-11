@@ -12,3 +12,23 @@ sylius_resource:
                 repository: AkkiTeam\SyliusUserPoolsPlugin\Repository\UserPool\UserPoolRepositoryInterface
                 form: AkkiTeam\SyliusUserPoolsPlugin\Form\UserPoolType
 
+sylius_grid:
+    grids:
+        akki_team_sylius_admin_user_pool:
+            driver:
+                name: doctrine/orm
+                options:
+                    class: AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPool
+            fields:
+                name:
+                    type: string
+            filters:
+                name:
+                    type: string
+            actions:
+                main:
+                    create:
+                        type: create
+                item:
+                    update:
+                        type: update

@@ -1,0 +1,10 @@
+akki_team_sylius_admin_user_pool:
+    resource: |
+        alias: akki_team.user_pool
+        section: admin
+        templates: "@SyliusAdmin\\Crud"
+        redirect: update
+        grid: akki_team_sylius_admin_user_pool
+        permission: true
+    type: sylius.resource
+    prefix: /admin
