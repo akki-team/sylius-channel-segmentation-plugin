@@ -4,10 +4,11 @@ sylius_resource:
 
     # Configure your resources
     resources:
-        app.user_pool:
+        akki_team.user_pool:
             driver: doctrine/orm
             classes:
                 model: AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPool
                 interface: AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPoolInterface
-                repository: App\Repository\UserPool\UserPoolRepository
-                form: App\UserPool\Form\UserPoolType
+                repository: AkkiTeam\SyliusUserPoolsPlugin\Repository\UserPool\UserPoolRepositoryInterface
+                form: AkkiTeam\SyliusUserPoolsPlugin\Form\UserPoolType
+
