@@ -13,7 +13,7 @@ sylius_resource:
             classes:
                 model: AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPool
                 interface: AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPoolInterface
-                repository: AkkiTeam\SyliusUserPoolsPlugin\Repository\UserPool\UserPoolRepositoryInterface
+                repository: AkkiTeam\SyliusUserPoolsPlugin\Repository\UserPool\UserPoolRepository
                 form: AkkiTeam\SyliusUserPoolsPlugin\Form\UserPoolType
 
 sylius_ui:
