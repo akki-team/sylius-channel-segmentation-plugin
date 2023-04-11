@@ -1,3 +1,7 @@
+twig:
+    paths:
+        '%kernel.project_dir%/vendor/akki-team/sylius-user-pools-plugin/templates/bundles/SyliusAdminBundle': 'SyliusAdmin'
+
 sylius_resource:
     # Override default settings
     #settings:
@@ -11,6 +15,14 @@ sylius_resource:
                 interface: AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPoolInterface
                 repository: AkkiTeam\SyliusUserPoolsPlugin\Repository\UserPool\UserPoolRepositoryInterface
                 form: AkkiTeam\SyliusUserPoolsPlugin\Form\UserPoolType
+
+sylius_ui:
+    events:
+        sylius.admin.channel.form.first_column_content:
+            blocks:
+                user_pool:
+                    template: '@SyliusAdmin/Channel/Form/_userPool.html.twig'
+                    priority: 40
 
 sylius_grid:
     grids:
