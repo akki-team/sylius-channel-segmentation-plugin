@@ -41,6 +41,12 @@ class UserPool implements UserPoolInterface, ResourceInterface
      */
     protected Collection $users;
 
+    public function __construct()
+    {
+        $this->channels = new ArrayCollection();
+        $this->users = new ArrayCollection();
+    }
+
     public function getId(): ?int
     {
         return $this->id;
