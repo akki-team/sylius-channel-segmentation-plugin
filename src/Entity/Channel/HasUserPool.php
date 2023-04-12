@@ -10,11 +10,12 @@ use Doctrine\ORM\Mapping as ORM;
 trait HasUserPool
 {
     /**
+     * @var UserPoolInterface $userPool
      * @ORM\ManyToOne(targetEntity="AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPool", inversedBy="channels")
      * @ORM\JoinColumn(name="user_pool_id", referencedColumnName="id", nullable=true)
      * @ORM\Cache(usage="NONSTRICT_READ_WRITE")
      */
-    private ?UserPoolInterface $userPool;
+    private $userPool;
 
     public function getUserPool(): ?UserPoolInterface
     {

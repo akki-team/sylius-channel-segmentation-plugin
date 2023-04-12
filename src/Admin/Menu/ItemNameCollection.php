@@ -9,10 +9,14 @@ use Knp\Menu\ItemInterface;
 class ItemNameCollection
 {
     /**
-     * @param string[] $names
+     * @var string[]
      */
-    public function __construct(private array $names)
+    private $names;
+
+    /** * @param string[] $names */
+    public function __construct(array $names)
     {
+        $this->names = $names;
     }
 
     public function moveToAfter(string $value, string $after): self

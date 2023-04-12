@@ -9,8 +9,14 @@ use AkkiTeam\SyliusUserPoolsPlugin\Entity\User\ShopUserInterface;
 
 class ShopUserEntityUserPoolAssigner
 {
-    public function __construct(private readonly UserPoolContextInterface $userPoolContext)
+    /**
+     * @var UserPoolContextInterface
+     */
+    private $userPoolContext;
+
+    public function __construct(UserPoolContextInterface $userPoolContext)
     {
+        $this->userPoolContext = $userPoolContext;
     }
 
     public function assignUserPool(ShopUserInterface $shopUser): void

@@ -17,29 +17,33 @@ use Sylius\Component\Resource\Model\ResourceInterface;
 class UserPool implements UserPoolInterface, ResourceInterface
 {
     /**
+     * @var int $id
      * @ORM\Id
      * @ORM\GeneratedValue(strategy="AUTO")
      * @ORM\Column(type="integer")
      */
-    protected ?int $id;
+    protected $id;
 
     /**
+     * @var string $name
      * @ORM\Column(type="string")
      */
-    protected ?string $name;
+    protected $name;
 
     /**
+     * @var $channels Collection
      * @ORM\OneToMany(
      *     targetEntity="AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel\ChannelInterface",
      *     mappedBy="userPool"
      * )
      */
-    protected Collection $channels;
+    protected $channels;
 
     /**
+     * @var $users Collection
      * @ORM\OneToMany(targetEntity="AkkiTeam\SyliusUserPoolsPlugin\Entity\User\ShopUserInterface", mappedBy="userPool")
      */
-    protected Collection $users;
+    protected $users;
 
     public function __construct()
     {

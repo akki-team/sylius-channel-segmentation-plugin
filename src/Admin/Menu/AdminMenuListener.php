@@ -19,7 +19,7 @@ class AdminMenuListener
             ->setLabelAttribute("icon", "users");
 
         $orderedItemNames = ItemNameCollection::fromItem($configurationMenu)
-            ->moveToAfter(value: 'user_pools', after: 'channels')
+            ->moveToAfter('user_pools', 'channels')
             ->toArray();
 
         $configurationMenu->reorderChildren($orderedItemNames);

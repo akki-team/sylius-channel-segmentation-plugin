@@ -3,7 +3,7 @@ recipe: symfony
 config:
     via: nginx
     webroot: public
-    php: 8.1
+    php: 7.3
     database: mariadb
     composer_version: 2
     xdebug: true
@@ -19,6 +19,8 @@ services:
         overrides:
             environment:
                 PHP_IDE_CONFIG: "serverName=appserver"
+            volumes:
+                - '../:/packages'
     
     database:
         type: mariadb:10.6

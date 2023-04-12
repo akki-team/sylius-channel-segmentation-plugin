@@ -16,17 +16,25 @@ use Webmozart\Assert\Assert;
 
 class UserByUserPoolProvider extends AbstractUserProvider
 {
+    /**
+     * @var UserPoolContextInterface
+     */
+    private $userPoolContext;
+
     public function __construct(
         /** @var ShopUserRepositoryInterface $userRepository */
-        protected UserRepositoryInterface $userRepository,
-        protected CanonicalizerInterface $canonicalizer,
-        private readonly UserPoolContextInterface $userPoolContext
+        UserRepositoryInterface $userRepository,
+        CanonicalizerInterface $canonicalizer,
+        UserPoolContextInterface $userPoolContext
     ) {
         parent::__construct(
             ShopUser::class,
             $userRepository,
             $canonicalizer
         );
+        $this->userRepository = $userRepository;
+        $this->canonicalizer = $canonicalizer;
+        $this->userPoolContext = $userPoolContext;
     }
 
     protected function findUser(string $uniqueIdentifier): ?UserInterface

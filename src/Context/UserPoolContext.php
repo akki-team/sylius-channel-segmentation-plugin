@@ -10,9 +10,15 @@ use Sylius\Component\Channel\Context\ChannelContextInterface;
 
 class UserPoolContext implements UserPoolContextInterface
 {
+    /**
+     * @var ChannelContextInterface
+     */
+    private $channelContext;
+
     public function __construct(
-        private readonly ChannelContextInterface $channelContext
+        ChannelContextInterface $channelContext
     ) {
+        $this->channelContext = $channelContext;
     }
 
     public function getUserPool(): UserPoolInterface
