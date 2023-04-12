@@ -16,7 +16,7 @@ class UserPoolType extends AbstractResourceType
         $builder
             ->add('name', TextType::class)
             ->add('channels', ChannelChoiceType::class, [
-                'label' => 'app.ui.channels',
+                'label' => 'akki_team.ui.channels',
                 'expanded' => true,
                 'multiple' => true
             ]);
@@ -24,6 +24,6 @@ class UserPoolType extends AbstractResourceType
 
     public function getBlockPrefix(): string
     {
-        return 'app_user_pool';
+        return 'akkiteam_user_pool';
     }
 }

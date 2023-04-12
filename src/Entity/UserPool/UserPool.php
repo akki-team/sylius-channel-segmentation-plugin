@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool;
 
 use AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel\ChannelInterface;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Sylius\Component\Resource\Model\ResourceInterface;
 
 /**
  * @ORM\Entity
- * @ORM\Table(name="sylius_user_pool")
+ * @ORM\Table(name="akkiteam_user_pool")
  */
 class UserPool implements UserPoolInterface, ResourceInterface
 {

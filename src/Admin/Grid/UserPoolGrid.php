@@ -21,7 +21,7 @@ final class UserPoolGrid extends AbstractGrid implements ResourceAwareGridInterf
 {
     public static function getName(): string
     {
-        return 'app_user_pool';
+        return 'akkiteam_user_pool';
     }
 
     public function buildGrid(GridBuilderInterface $gridBuilder): void

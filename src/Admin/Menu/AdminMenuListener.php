@@ -15,7 +15,7 @@ class AdminMenuListener
         $configurationMenu = $menu->getChild('configuration');
         $configurationMenu
             ->addChild('user_pools', ['route' => 'akki_team_admin_user_pool_index'])
-            ->setLabel('app.ui.user_pools')
+            ->setLabel('akki_team.ui.user_pools')
             ->setLabelAttribute("icon", "users");
 
         $orderedItemNames = ItemNameCollection::fromItem($configurationMenu)
