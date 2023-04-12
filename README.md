@@ -1,122 +1,53 @@
-<p align="center">
-    <a href="https://sylius.com" target="_blank">
-        <img src="https://demo.sylius.com/assets/shop/img/logo.png" />
-    </a>
-</p>
+# User pools plugin
+## Installation
 
-<h1 align="center">Plugin Skeleton</h1>
+```bash
+composer require akki-team/sylius-user-pools-plugin
+```
 
-<p align="center">Skeleton for starting Sylius plugins.</p>
+Après l'installation, vous devez déclarer le bundle dans votre projet, en l'ajoutant au fichier `config/bundles.php`.
+```php
+[
+    ...,
+    AkkiTeam\SyliusUserPoolsPlugin\AkkiTeamSyliusUserPoolsPlugin::class => ['all' => true],
+];
+```
 
-## Documentation
 
-For a comprehensive guide on Sylius Plugins development please go to Sylius documentation,
-there you will find the <a href="https://docs.sylius.com/en/latest/plugin-development-guide/index.html">Plugin Development Guide</a>, that is full of examples.
+Afin de segmenter les utilisateurs par pool d'utilisateur à la connexion, nous devons remplacer le provider de base dans le fichier `config/packages/security.yaml`.
+```yaml
+security:
+    enable_authenticator_manager: true
+    providers:
+        sylius_shop_user_provider:
+            id: AkkiTeam\SyliusUserPoolsPlugin\Security\UserByUserPoolProvider
+```
 
-## Quickstart Installation
 
-### Traditional
+On ajoute également la configuration plugin à notre projet dans le fichier `config/packages/_sylius.yaml`.
+```yaml
+imports:
+    - { resource: "@AkkiTeamSyliusUserPoolsPlugin/Resources/config/config.yaml" }
+```
 
-1. Run `composer create-project sylius/plugin-skeleton ProjectName`.
+On étend les entités `Channel` et `ShopUser` pour utiliser les relations entre ces entités et l'entité `UserPool`.
+Pour cela, il faut utiliser les traits fournis par le plugin. Sur chacune des deux entités, le trait s'appelle `HasUserPool`. On l'implémente donc comme un trait classique.
 
-2. From the plugin skeleton root directory, run the following commands:
+```php
+class ShopUser extends BaseShopUser implements ShopUserInterface
+{
+    use HasUserPool;
+}
+```
 
-    ```bash
-    $ (cd tests/Application && yarn install)
-    $ (cd tests/Application && yarn build)
-    $ (cd tests/Application && APP_ENV=test bin/console assets:install public)
-    
-    $ (cd tests/Application && APP_ENV=test bin/console doctrine:database:create)
-    $ (cd tests/Application && APP_ENV=test bin/console doctrine:schema:create)
-    ```
+**Attention: Chaque trait a un namespace propre à l'entité qu'il étend. Pour l'entité `ShopUser`, c'est `AkkiTeam\SyliusUserPoolsPlugin\Entity\User\HasUserPool`. Pour l'entité `Channel`, c'est `\AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel\HasUserPool`.**
 
-To be able to set up a plugin's database, remember to configure you database credentials in `tests/Application/.env` and `tests/Application/.env.test`.
+Enfin, on génère les migrations qui vont inscrire les modifications nécessaires dans la base de données.
 
-### Docker
+De plus, il est fortement recommandé d'implémenter `AkkiTeam\SyliusUserPoolsPlugin\Entity\User\ShopUserInterface` et `AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel\ChannelInterface` sur les entités correspondantes afin de les typer correctement.
 
-1. Execute `docker compose up -d`
-
-2. Initialize plugin `docker compose exec app make init`
-
-3. See your browser `open localhost`
-
-## Usage
-
-### Running plugin tests
-
-  - PHPUnit
-
-    ```bash
-    vendor/bin/phpunit
-    ```
-
-  - PHPSpec
-
-    ```bash
-    vendor/bin/phpspec run
-    ```
-
-  - Behat (non-JS scenarios)
-
-    ```bash
-    vendor/bin/behat --strict --tags="~@javascript"
-    ```
-
-  - Behat (JS scenarios)
- 
-    1. [Install Symfony CLI command](https://symfony.com/download).
- 
-    2. Start Headless Chrome:
-    
-      ```bash
-      google-chrome-stable --enable-automation --disable-background-networking --no-default-browser-check --no-first-run --disable-popup-blocking --disable-default-apps --allow-insecure-localhost --disable-translate --disable-extensions --no-sandbox --enable-features=Metal --headless --remote-debugging-port=9222 --window-size=2880,1800 --proxy-server='direct://' --proxy-bypass-list='*' http://127.0.0.1
-      ```
-    
-    3. Install SSL certificates (only once needed) and run test application's webserver on `127.0.0.1:8080`:
-    
-      ```bash
-      symfony server:ca:install
-      APP_ENV=test symfony server:start --port=8080 --dir=tests/Application/public --daemon
-      ```
-    
-    4. Run Behat:
-    
-      ```bash
-      vendor/bin/behat --strict --tags="@javascript"
-      ```
-    
-  - Static Analysis
-  
-    - Psalm
-    
-      ```bash
-      vendor/bin/psalm
-      ```
-      
-    - PHPStan
-    
-      ```bash
-      vendor/bin/phpstan analyse -c phpstan.neon -l max src/  
-      ```
-
-  - Coding Standard
-  
-    ```bash
-    vendor/bin/ecs check src
-    ```
-
-### Opening Sylius with your plugin
-
-- Using `test` environment:
-
-    ```bash
-    (cd tests/Application && APP_ENV=test bin/console sylius:fixtures:load)
-    (cd tests/Application && APP_ENV=test bin/console server:run -d public)
-    ```
-    
-- Using `dev` environment:
-
-    ```bash
-    (cd tests/Application && APP_ENV=dev bin/console sylius:fixtures:load)
-    (cd tests/Application && APP_ENV=dev bin/console server:run -d public)
-    ```
+Enfin, on génère et on joue les migrations pour inscrire les modifications dans la base de données.
+```bash
+bin/console do:mi:mi
+bin/console do:mi:di
+```
