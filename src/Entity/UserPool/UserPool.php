@@ -7,41 +7,27 @@ namespace AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool;
 use AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel\ChannelInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Doctrine\ORM\Mapping as ORM;
 use Sylius\Component\Resource\Model\ResourceInterface;
 
-/**
- * @ORM\Entity
- * @ORM\Table(name="akkiteam_user_pool")
- */
 class UserPool implements UserPoolInterface, ResourceInterface
 {
     /**
      * @var int $id
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
-     * @ORM\Column(type="integer")
      */
     protected $id;
 
     /**
      * @var string $name
-     * @ORM\Column(type="string")
      */
     protected $name;
 
     /**
      * @var $channels Collection
-     * @ORM\OneToMany(
-     *     targetEntity="AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel\ChannelInterface",
-     *     mappedBy="userPool"
-     * )
      */
     protected $channels;
 
     /**
      * @var $users Collection
-     * @ORM\OneToMany(targetEntity="AkkiTeam\SyliusUserPoolsPlugin\Entity\User\ShopUserInterface", mappedBy="userPool")
      */
     protected $users;
 

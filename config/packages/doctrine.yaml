@@ -13,9 +13,9 @@ doctrine:
         mappings:
             SyliusUserPoolsPlugin:
                 is_bundle: false
-                dir: '%kernel.project_dir%/src/Entity'
+                dir: 'Resources/config/doctrine'
                 prefix: 'AkkiTeam\SyliusUserPoolsPlugin\Entity'
-                type: annotation
+                type: xml
 
 when@test:
     doctrine:
