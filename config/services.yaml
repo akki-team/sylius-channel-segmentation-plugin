@@ -35,4 +35,13 @@ services:
             $userPoolContext: '@AkkiTeam\SyliusUserPoolsPlugin\Context\UserPoolContextInterface'
         tags:
             - { name: doctrine.orm.entity_listener, event: prePersist, method: assignUserPool, entity: Sylius\Component\Core\Model\ShopUser }
+    AkkiTeam\SyliusUserPoolsPlugin\DependencyInjection\Configurator\ValidatorBuilderConfigurator:
+        arguments:
+            - !tagged_iterator { tag: akki_team_sylius_user_pools_plugin.validator.loader }
+    
+    AkkiTeam\SyliusUserPoolsPlugin\Validator\CustomerClassMetadataLoader:
+        arguments:
+            $customerClass: '%sylius.model.customer.class%'
+        tags:
+            - { name: akki_team_sylius_user_pools_plugin.validator.loader }
 
