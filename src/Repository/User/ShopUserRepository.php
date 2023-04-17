@@ -13,8 +13,9 @@ class ShopUserRepository extends BaseUserRepository implements ShopUserRepositor
     public function findOneByEmailWithinUserPool(string $email, UserPoolInterface $userPool): ?UserInterface
     {
         return $this->createQueryBuilder('o')
+            ->innerJoin('o.customer', 'c')
             ->andWhere('o.emailCanonical = :email')
-            ->andWhere('o.userPool = :userPool')
+            ->andWhere('c.userPool = :userPool')
             ->setParameter('email', $email)
             ->setParameter('userPool', $userPool)
             ->getQuery()
@@ -27,8 +28,9 @@ class ShopUserRepository extends BaseUserRepository implements ShopUserRepositor
         UserPoolInterface $userPool
     ): ?UserInterface {
         return $this->createQueryBuilder('o')
+            ->innerJoin('o.customer', 'c')
             ->andWhere('o.usernameCanonical = :usernameCanonical')
-            ->andWhere('o.userPool = :userPool')
+            ->andWhere('c.userPool = :userPool')
             ->setParameter('usernameCanonical', $usernameCanonical)
             ->setParameter('userPool', $userPool)
             ->getQuery()
