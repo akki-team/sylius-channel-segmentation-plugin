@@ -41,8 +41,12 @@ services:
             - !tagged_iterator { tag: akki_team_sylius_user_pools_plugin.validator.loader }
     
     AkkiTeam\SyliusUserPoolsPlugin\Validator\CustomerClassMetadataLoader:
+        tags:
+            - { name: akki_team_sylius_user_pools_plugin.validator.loader }
+    
+    AkkiTeam\SyliusUserPoolsPlugin\Doctrine\CustomerLoadClassMetadataListener:
         arguments:
             $customerClass: '%sylius.model.customer.class%'
         tags:
-            - { name: akki_team_sylius_user_pools_plugin.validator.loader }
+            - { name: 'doctrine.event_listener', event: 'loadClassMetadata' }
 
