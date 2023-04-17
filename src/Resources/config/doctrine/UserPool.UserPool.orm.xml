@@ -18,7 +18,7 @@
         </one-to-many>
 
         <one-to-many field="customers"
-                     target-entity="AkkiTeam\SyliusUserPoolsPlugin\Entity\Customer\CustomerInterface"
+                     target-entity="App\Entity\Customer\Customer"
                      mapped-by="userPool"
         >
         </one-to-many>
