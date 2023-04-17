@@ -30,21 +30,21 @@ imports:
     - { resource: "@AkkiTeamSyliusUserPoolsPlugin/Resources/config/config.yaml" }
 ```
 
-On étend les entités `Channel` et `ShopUser` pour utiliser les relations entre ces entités et l'entité `UserPool`.
+On étend les entités `Channel` et `Customer` pour utiliser les relations entre ces entités et l'entité `UserPool`.
 Pour cela, il faut utiliser les traits fournis par le plugin. Sur chacune des deux entités, le trait s'appelle `HasUserPool`. On l'implémente donc comme un trait classique.
 
 ```php
-class ShopUser extends BaseShopUser implements ShopUserInterface
+class Customer extends BaseCustomer implements CustomerInterface
 {
     use HasUserPool;
 }
 ```
 
-**Attention: Chaque trait a un namespace propre à l'entité qu'il étend. Pour l'entité `ShopUser`, c'est `AkkiTeam\SyliusUserPoolsPlugin\Entity\User\HasUserPool`. Pour l'entité `Channel`, c'est `\AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel\HasUserPool`.**
+**Attention: Chaque trait a un namespace propre à l'entité qu'il étend. Pour l'entité `Customer`, c'est `AkkiTeam\SyliusUserPoolsPlugin\Entity\User\HasUserPool`. Pour l'entité `Channel`, c'est `\AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel\HasUserPool`.**
 
 Enfin, on génère les migrations qui vont inscrire les modifications nécessaires dans la base de données.
 
-De plus, il est fortement recommandé d'implémenter `AkkiTeam\SyliusUserPoolsPlugin\Entity\User\ShopUserInterface` et `AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel\ChannelInterface` sur les entités correspondantes afin de les typer correctement.
+De plus, il est fortement recommandé d'implémenter `AkkiTeam\SyliusUserPoolsPlugin\Entity\Customer\CustomerInterface` et `AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel\ChannelInterface` sur les entités correspondantes afin de les typer correctement.
 
 Enfin, on génère et on joue les migrations pour inscrire les modifications dans la base de données.
 ```bash

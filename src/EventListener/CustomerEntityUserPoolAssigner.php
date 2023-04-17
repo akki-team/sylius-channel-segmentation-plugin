@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace AkkiTeam\SyliusUserPoolsPlugin\EventListener;
 
 use AkkiTeam\SyliusUserPoolsPlugin\Context\UserPoolContextInterface;
-use AkkiTeam\SyliusUserPoolsPlugin\Entity\User\ShopUserInterface;
+use AkkiTeam\SyliusUserPoolsPlugin\Entity\Customer\CustomerInterface;
 
-class ShopUserEntityUserPoolAssigner
+class CustomerEntityUserPoolAssigner
 {
     /**
      * @var UserPoolContextInterface
@@ -19,14 +19,14 @@ class ShopUserEntityUserPoolAssigner
         $this->userPoolContext = $userPoolContext;
     }
 
-    public function assignUserPool(ShopUserInterface $shopUser): void
+    public function assignUserPool(CustomerInterface $customer): void
     {
-        if ($shopUser->getUserPool() !== null) {
+        if ($customer->getUserPool() !== null) {
             return;
         }
 
         $userPool = $this->userPoolContext->getUserPool();
 
-        $shopUser->setUserPool($userPool);
+        $customer->setUserPool($userPool);
     }
 }

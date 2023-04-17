@@ -20,7 +20,7 @@ interface UserPoolInterface
 
     public function setChannels(Collection $channels): void;
 
-    public function getUsers(): Collection;
+    public function getCustomers(): Collection;
 
-    public function setUsers(Collection $users): void;
+    public function setCustomers(Collection $customers): void;
 }

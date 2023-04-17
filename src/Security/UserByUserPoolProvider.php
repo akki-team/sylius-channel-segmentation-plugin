@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace AkkiTeam\SyliusUserPoolsPlugin\Security;
 
 use AkkiTeam\SyliusUserPoolsPlugin\Context\UserPoolContextInterface;
-use AkkiTeam\SyliusUserPoolsPlugin\Entity\User\ShopUserInterface;
+use AkkiTeam\SyliusUserPoolsPlugin\Entity\Customer\CustomerInterface;
 use AkkiTeam\SyliusUserPoolsPlugin\Repository\User\ShopUserRepositoryInterface;
 use Sylius\Bundle\UserBundle\Provider\AbstractUserProvider;
 use Sylius\Component\Core\Model\ShopUser;

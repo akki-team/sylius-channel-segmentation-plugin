@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Entity\User;
+namespace AkkiTeam\SyliusUserPoolsPlugin\Entity\Customer;
 
 use AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPoolInterface;
 use Doctrine\ORM\Mapping as ORM;
@@ -11,7 +11,7 @@ trait HasUserPool
 {
     /**
      * @var UserPoolInterface $userPool
-     * @ORM\ManyToOne(targetEntity="AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPool", inversedBy="users")
+     * @ORM\ManyToOne(targetEntity="AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPool", inversedBy="customers")
      * @ORM\JoinColumn(name="user_pool_id")
      */
     protected $userPool = null;

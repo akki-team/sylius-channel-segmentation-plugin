@@ -27,14 +27,14 @@ class UserPool implements UserPoolInterface, ResourceInterface
     protected $channels;
 
     /**
-     * @var $users Collection
+     * @var $customers Collection
      */
-    protected $users;
+    protected $customers;
 
     public function __construct()
     {
         $this->channels = new ArrayCollection();
-        $this->users = new ArrayCollection();
+        $this->customers = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -91,16 +91,16 @@ class UserPool implements UserPoolInterface, ResourceInterface
         return $this->channels->contains($channel);
     }
 
-    public function getUsers(): Collection
+    public function getCustomers(): Collection
     {
-        return $this->users;
+        return $this->customers;
     }
 
     /**
-     * @param Collection $users
+     * @param Collection $customers
      */
-    public function setUsers(Collection $users): void
+    public function setCustomers(Collection $customers): void
     {
-        $this->users = $users;
+        $this->customers = $customers;
     }
 }
