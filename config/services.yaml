@@ -30,6 +30,13 @@ services:
         tags:
             - { name: form.type_extension, extended_type: Sylius\Bundle\ChannelBundle\Form\Type\ChannelType }
     
+    AkkiTeam\SyliusUserPoolsPlugin\Form\CustomerRegistrationExtension:
+        arguments:
+            $userPoolContext: '@AkkiTeam\SyliusUserPoolsPlugin\Context\UserPoolContextInterface'
+        tags:
+            - { name: form.type_extension, extended_type: Sylius\Bundle\CoreBundle\Form\Type\Customer\CustomerRegistrationType }
+    
+    
     AkkiTeam\SyliusUserPoolsPlugin\EventListener\CustomerEntityUserPoolAssigner:
         arguments:
             $userPoolContext: '@AkkiTeam\SyliusUserPoolsPlugin\Context\UserPoolContextInterface'
