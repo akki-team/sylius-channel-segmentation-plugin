@@ -1,0 +1,59 @@
+services:
+    Akki\Plugin\SyliusChannelSegmentationPlugin\Repository\UserPool\UserPoolRepository: ~
+    
+    Akki\Plugin\SyliusChannelSegmentationPlugin\Repository\UserPool\UserPoolRepositoryInterface: '@Akki\Plugin\SyliusChannelSegmentationPlugin\Repository\UserPool\UserPoolRepository'
+    
+    Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContext:
+        arguments:
+            - '@sylius.context.channel'
+
+    Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContextInterface: '@Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContext'
+
+    Akki\Plugin\SyliusChannelSegmentationPlugin\Security\UserByUserPoolProvider:
+        arguments:
+            - '@sylius.repository.shop_user'
+            - '@sylius.canonicalizer'
+            - '@Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContextInterface'
+
+    Akki\Plugin\SyliusChannelSegmentationPlugin\Form\UserPoolType:
+        arguments:
+            $dataClass: '%akki_team.model.user_pool.class%'
+            $validationGroups: '%app.form.type.user_pool.validation_groups%'
+        tags:
+            - { name: form.type }
+    
+    Akki\Plugin\SyliusChannelSegmentationPlugin\Admin\Menu\AdminMenuListener:
+        tags:
+            - { name: kernel.event_listener, event: sylius.menu.admin.main, method: addUserPoolTypeEntry }
+    
+    Akki\Plugin\SyliusChannelSegmentationPlugin\Admin\Form\ChannelTypeExtension:
+        tags:
+            - { name: form.type_extension, extended_type: Sylius\Bundle\ChannelBundle\Form\Type\ChannelType }
+    
+    Akki\Plugin\SyliusChannelSegmentationPlugin\Form\CustomerRegistrationExtension:
+        arguments:
+            $userPoolContext: '@Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContextInterface'
+        tags:
+            - { name: form.type_extension, extended_type: Sylius\Bundle\CoreBundle\Form\Type\Customer\CustomerRegistrationType }
+    
+    
+    Akki\Plugin\SyliusChannelSegmentationPlugin\EventListener\CustomerEntityUserPoolAssigner:
+        arguments:
+            $userPoolContext: '@Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContextInterface'
+        tags:
+            - { name: doctrine.orm.entity_listener, event: prePersist, method: assignUserPool, entity: Sylius\Component\Core\Model\Customer }
+    
+    Akki\Plugin\SyliusChannelSegmentationPlugin\DependencyInjection\Configurator\ValidatorBuilderConfigurator:
+        arguments:
+            - !tagged_iterator { tag: akki_team_sylius_user_pools_plugin.validator.loader }
+    
+    Akki\Plugin\SyliusChannelSegmentationPlugin\Validator\CustomerClassMetadataLoader:
+        tags:
+            - { name: akki_team_sylius_user_pools_plugin.validator.loader }
+    
+    Akki\Plugin\SyliusChannelSegmentationPlugin\Doctrine\CustomerLoadClassMetadataListener:
+        arguments:
+            $customerClass: '%sylius.model.customer.class%'
+        tags:
+            - { name: 'doctrine.event_listener', event: 'loadClassMetadata' }
+
