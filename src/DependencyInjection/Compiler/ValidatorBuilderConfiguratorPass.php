@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\DependencyInjection\Compiler;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\DependencyInjection\Compiler;
 
-use AkkiTeam\SyliusUserPoolsPlugin\DependencyInjection\Configurator\ValidatorBuilderConfigurator;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\DependencyInjection\Configurator\ValidatorBuilderConfigurator;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Reference;

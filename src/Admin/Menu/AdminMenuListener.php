@@ -2,10 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Admin\Menu;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Admin\Menu;
 
 use Sylius\Bundle\UiBundle\Menu\Event\MenuBuilderEvent;
-use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
 class AdminMenuListener
 {

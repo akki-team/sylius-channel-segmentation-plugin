@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Form;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Form;
 
-use AkkiTeam\SyliusUserPoolsPlugin\Context\UserPoolContextInterface;
-use AkkiTeam\SyliusUserPoolsPlugin\Entity\Customer\CustomerInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContextInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Customer\CustomerInterface;
 use Sylius\Bundle\CoreBundle\Form\Type\Customer\CustomerRegistrationType;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\FormBuilderInterface;

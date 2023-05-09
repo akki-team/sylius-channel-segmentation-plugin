@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Form;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Form;
 
 use Sylius\Bundle\ChannelBundle\Form\Type\ChannelChoiceType;
 use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;

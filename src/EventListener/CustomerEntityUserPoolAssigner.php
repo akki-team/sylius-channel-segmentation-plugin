@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\EventListener;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\EventListener;
 
-use AkkiTeam\SyliusUserPoolsPlugin\Context\UserPoolContextInterface;
-use AkkiTeam\SyliusUserPoolsPlugin\Entity\Customer\CustomerInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContextInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Customer\CustomerInterface;
 
 class CustomerEntityUserPoolAssigner
 {

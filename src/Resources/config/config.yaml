@@ -11,10 +11,10 @@ sylius_resource:
         akki_team.user_pool:
             driver: doctrine/orm
             classes:
-                model: AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPool
-                interface: AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPoolInterface
-                repository: AkkiTeam\SyliusUserPoolsPlugin\Repository\UserPool\UserPoolRepository
-                form: AkkiTeam\SyliusUserPoolsPlugin\Form\UserPoolType
+                model: Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool\UserPool
+                interface: Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool\UserPoolInterface
+                repository: Akki\Plugin\SyliusChannelSegmentationPlugin\Repository\UserPool\UserPoolRepository
+                form: Akki\Plugin\SyliusChannelSegmentationPlugin\Form\UserPoolType
 
 sylius_ui:
     events:
@@ -30,7 +30,7 @@ sylius_grid:
             driver:
                 name: doctrine/orm
                 options:
-                    class: AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPool
+                    class: Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool\UserPool
             fields:
                 name:
                     type: string
@@ -52,4 +52,4 @@ sylius_grid:
                     sortable: false
                     options:
                         template: "@SyliusAdmin/Customer/Grid/Field/_userPoolColumn.html.twig"
-            
+

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Repository\User;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Repository\User;
 
-use AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPoolInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool\UserPoolInterface;
 use Sylius\Component\User\Model\UserInterface;
 use Sylius\Component\User\Repository\UserRepositoryInterface;
 

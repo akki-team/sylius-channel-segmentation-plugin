@@ -6,10 +6,11 @@ composer require akki-team/sylius-user-pools-plugin
 ```
 
 Après l'installation, vous devez déclarer le bundle dans votre projet, en l'ajoutant au fichier `config/bundles.php`.
+
 ```php
 [
     ...,
-    AkkiTeam\SyliusUserPoolsPlugin\AkkiTeamSyliusUserPoolsPlugin::class => ['all' => true],
+    AkkiTeam\SyliusUserPoolsPlugin\AkkiSyliusChannelSegmentationPlugin::class => ['all' => true],
 ];
 ```
 
@@ -27,7 +28,7 @@ security:
 On ajoute également la configuration plugin à notre projet dans le fichier `config/packages/_sylius.yaml`.
 ```yaml
 imports:
-    - { resource: "@AkkiTeamSyliusUserPoolsPlugin/Resources/config/config.yaml" }
+    - { resource: "@AkkiSyliusChannelSegmentationPlugin/Resources/config/config.yaml" }
 ```
 
 On étend les entités `Channel` et `Customer` pour utiliser les relations entre ces entités et l'entité `UserPool`.

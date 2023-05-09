@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Validator;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Validator;
 
 use Sylius\Component\Customer\Model\CustomerInterface;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;

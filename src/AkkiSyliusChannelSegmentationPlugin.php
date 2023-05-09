@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin;
 
-use AkkiTeam\SyliusUserPoolsPlugin\DependencyInjection\Compiler\ValidatorBuilderConfiguratorPass;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\DependencyInjection\Compiler\ValidatorBuilderConfiguratorPass;
 use Sylius\Bundle\CoreBundle\Application\SyliusPluginTrait;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
-final class AkkiTeamSyliusUserPoolsPlugin extends Bundle
+final class AkkiSyliusChannelSegmentationPlugin extends Bundle
 {
     use SyliusPluginTrait;
 

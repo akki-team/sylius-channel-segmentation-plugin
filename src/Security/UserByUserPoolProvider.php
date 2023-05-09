@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Security;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Security;
 
-use AkkiTeam\SyliusUserPoolsPlugin\Context\UserPoolContextInterface;
-use AkkiTeam\SyliusUserPoolsPlugin\Entity\Customer\CustomerInterface;
-use AkkiTeam\SyliusUserPoolsPlugin\Repository\User\ShopUserRepositoryInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContextInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Customer\CustomerInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Repository\User\ShopUserRepositoryInterface;
 use Sylius\Bundle\UserBundle\Provider\AbstractUserProvider;
 use Sylius\Component\Core\Model\ShopUser;
 use Sylius\Component\User\Canonicalizer\CanonicalizerInterface;

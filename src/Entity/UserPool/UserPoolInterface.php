@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool;
 
 use Doctrine\Common\Collections\Collection;
 

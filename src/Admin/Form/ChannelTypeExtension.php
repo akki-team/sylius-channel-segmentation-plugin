@@ -1,15 +1,12 @@
 <?php
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Admin\Form;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Admin\Form;
 
-use AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPool;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool\UserPool;
 use Sylius\Bundle\ChannelBundle\Form\Type\ChannelType;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractTypeExtension;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Validator\Constraints\NotBlank;
 
 final class ChannelTypeExtension extends AbstractTypeExtension
 {

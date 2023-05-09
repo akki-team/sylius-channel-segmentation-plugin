@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool;
 
-use AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel\ChannelInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Resource\Model\ResourceInterface;

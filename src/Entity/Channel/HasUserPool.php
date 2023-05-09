@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel;
 
-use AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPoolInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool\UserPoolInterface;
 use Doctrine\ORM\Mapping as ORM;
 
 trait HasUserPool
 {
     /**
      * @var UserPoolInterface $userPool
-     * @ORM\ManyToOne(targetEntity="AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPool", inversedBy="channels")
+     * @ORM\ManyToOne(targetEntity="Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool\UserPool", inversedBy="channels")
      * @ORM\JoinColumn(name="user_pool_id", referencedColumnName="id", nullable=true)
      * @ORM\Cache(usage="NONSTRICT_READ_WRITE")
      */

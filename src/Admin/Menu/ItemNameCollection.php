@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Admin\Menu;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Admin\Menu;
 
 use Knp\Menu\ItemInterface;
 

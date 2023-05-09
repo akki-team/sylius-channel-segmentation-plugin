@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Repository\UserPool;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Repository\UserPool;
 
 use Sylius\Component\Resource\Repository\RepositoryInterface;
 

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel;
 
-use AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPoolInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool\UserPoolInterface;
 use Sylius\Component\Core\Model\ChannelInterface as BaseChannelInterface;
 
 interface ChannelInterface extends BaseChannelInterface

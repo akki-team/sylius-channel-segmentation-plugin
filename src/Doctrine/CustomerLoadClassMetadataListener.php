@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Doctrine;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Doctrine;
 
 use Doctrine\ORM\Event\LoadClassMetadataEventArgs;
 use Webmozart\Assert\Assert;

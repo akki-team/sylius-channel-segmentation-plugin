@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\DependencyInjection\Configurator;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\DependencyInjection\Configurator;
 
 use Symfony\Component\Validator\ValidatorBuilder;
 

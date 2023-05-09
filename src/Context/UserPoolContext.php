@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace AkkiTeam\SyliusUserPoolsPlugin\Context;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Context;
 
-use AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel\ChannelInterface;
-use AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPoolInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool\UserPoolInterface;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 
 class UserPoolContext implements UserPoolContextInterface
@@ -13,7 +13,7 @@ class UserPoolContext implements UserPoolContextInterface
     /**
      * @var ChannelContextInterface
      */
-    private $channelContext;
+    private ChannelContextInterface $channelContext;
 
     public function __construct(
         ChannelContextInterface $channelContext

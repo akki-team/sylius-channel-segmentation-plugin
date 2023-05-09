@@ -4,7 +4,7 @@
                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
                                       http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
-    <mapped-superclass name="AkkiTeam\SyliusUserPoolsPlugin\Entity\UserPool\UserPool" table="akkiteam_user_pool">
+    <mapped-superclass name="Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool\UserPool" table="akkiteam_user_pool">
         <id name="id" column="id" type="integer">
             <generator strategy="AUTO" />
         </id>
@@ -12,7 +12,7 @@
         <field name="name" type="string" column="name"/>
 
         <one-to-many field="channels"
-                     target-entity="AkkiTeam\SyliusUserPoolsPlugin\Entity\Channel\ChannelInterface"
+                     target-entity="Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelInterface"
                      mapped-by="userPool"
         >
         </one-to-many>
