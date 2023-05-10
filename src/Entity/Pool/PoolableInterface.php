@@ -12,6 +12,8 @@ interface PoolableInterface
 
     public function addChannelPool(ChannelPoolInterface $channelPool): void;
 
+    public function removeChannelPool(ChannelPoolInterface $channelPool): void;
+
     public function getChannelPools(): Collection;
 
     public function hasChannelPool(ChannelPoolInterface $channelPool): bool;

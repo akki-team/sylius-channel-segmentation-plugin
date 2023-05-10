@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+
+
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\AdminUser;
+
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\PoolableTrait;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+
+trait AdminUserPoolableTrait
+{
+    use PoolableTrait;
+
+    /**
+     * @ORM\ManyToMany(targetEntity="Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPool")
+     * @ORM\JoinTable(
+     *     name="akki_admin_user_channel_pool",
+     *     joinColumns={@ORM\JoinColumn(name="admin_user_id", referencedColumnName="id")},
+     *     inverseJoinColumns={@ORM\JoinColumn(name="channel_pool_id", referencedColumnName="id")}
+     *     )
+     */
+    protected Collection $channelPools;
+}

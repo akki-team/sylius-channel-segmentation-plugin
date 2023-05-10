@@ -10,7 +10,7 @@ use Doctrine\Common\Collections\Collection;
 
 trait PoolableTrait
 {
-    protected ArrayCollection $channelPools;
+    protected Collection $channelPools;
 
     public function __construct()
     {
@@ -21,6 +21,13 @@ trait PoolableTrait
     {
         if (false === $this->hasChannelPool($channelPool)) {
             $this->channelPools->add($channelPool);
+        }
+    }
+
+    public function removeChannelPool(ChannelPoolInterface $channelPool): void
+    {
+        if (true === $this->hasChannelPool($channelPool)) {
+            $this->channelPools->removeElement($channelPool);
         }
     }
 

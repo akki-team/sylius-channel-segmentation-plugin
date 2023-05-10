@@ -35,6 +35,8 @@ final class ChannelPoolChoiceType extends AbstractType
             'choice_value' => 'code',
             'choice_label' => 'name',
             'choice_translation_domain' => false,
+            'multiple' => true,
+
         ]);
     }
 

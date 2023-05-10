@@ -10,23 +10,10 @@ services:
             - '@sylius.repository.shop_user'
             - '@sylius.canonicalizer'
             - '@Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContextInterface'
-
-    Akki\Plugin\SyliusChannelSegmentationPlugin\Form\ChannelPoolType:
-        arguments:
-            $dataClass: '%akki.model.channel_pool.class%'
-            $validationGroups: '%akki.form.type.user_pool.validation_groups%'
-        tags:
-           - { name: form.type }
     
     Akki\Plugin\SyliusChannelSegmentationPlugin\Admin\Menu\AdminMenuListener:
         tags:
             - { name: kernel.event_listener, event: sylius.menu.admin.main, method: addUserPoolTypeEntry }
-
-    Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\ChannelPoolChoiceType:
-        arguments:
-            - '@akki.repository.channel_pool'
-        tags:
-            - { name: form.type }
 
     Akki\Plugin\SyliusChannelSegmentationPlugin\Form\CustomerRegistrationExtension:
         arguments:

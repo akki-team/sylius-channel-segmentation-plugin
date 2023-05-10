@@ -31,13 +31,45 @@ imports:
     - { resource: "@AkkiSyliusChannelSegmentationPlugin/Resources/config/config.yaml" }
 ```
 
-On étend les entités `Channel` et `Customer` pour utiliser les relations entre ces entités et l'entité `UserPool`.
-Pour cela, il faut utiliser les traits fournis par le plugin. Sur chacune des deux entités, le trait s'appelle `HasUserPool`. On l'implémente donc comme un trait classique.
+Pour utiliser la notion de segmentation par channel, il faut modifier les entités suivantes : 
+
+### Channel
 
 ```php
-class Customer extends BaseCustomer implements CustomerInterface
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\PoolableInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\PoolableTrait;
+
+class Channel extends BaseChannel implements PoolableInterface
 {
-    use HasUserPool;
+    use PoolableTrait {
+        PoolableTrait::__construct as protected initializeChannelPoolsCollection;
+    }
+
+    public function __construct()
+    {
+        $this->initializeChannelPoolsCollection();
+        parent::__construct();
+    }
+}
+```
+
+### AdminUser
+
+```php
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\PoolableInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\PoolableTrait;
+
+class AdminUser extends BaseAdminUser implements PoolableInterface
+{
+    use PoolableTrait {
+        PoolableTrait::__construct as protected initializeChannelPoolsCollection;
+    }
+
+    public function __construct()
+    {
+        $this->initializeChannelPoolsCollection();
+        parent::__construct();
+    }
 }
 ```
 
