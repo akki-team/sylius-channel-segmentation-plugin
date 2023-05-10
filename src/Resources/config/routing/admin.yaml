@@ -1,0 +1,9 @@
+akki_sylius_admin_channel_pool:
+  resource: |
+    alias: akki.channel_pool
+    section: admin
+    templates: "@SyliusAdmin\\Crud"
+    redirect: update
+    grid: akki_sylius_admin_channel_pool
+    permission: true
+  type: sylius.resource

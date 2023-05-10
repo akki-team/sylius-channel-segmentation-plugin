@@ -1,0 +1,13 @@
+sylius_resource:
+  # Override default settings
+  #settings:
+
+  # Configure your resources#
+  resources:
+    akki.channel_pool:
+      driver: doctrine/orm
+      classes:
+        model: Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPool
+        interface: Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPoolInterface
+        repository: Akki\Plugin\SyliusChannelSegmentationPlugin\Repository\Channel\ChannelPoolRepository
+        form: Akki\Plugin\SyliusChannelSegmentationPlugin\Form\ChannelPoolType

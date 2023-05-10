@@ -1,0 +1,5 @@
+imports:
+  - { resource: "sylius/sylius_grid.yaml" }
+  - { resource: "sylius/sylius_resource.yaml" }
+  - { resource: "sylius/sylius_ui.yaml" }
+  - { resource: "twig/twig.yaml" }

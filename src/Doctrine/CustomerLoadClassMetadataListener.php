@@ -27,6 +27,8 @@ class CustomerLoadClassMetadataListener
             return;
         }
 
+        return;
+
         $emailMapping = $classMetadata->fieldMappings['email'];
         Assert::keyExists($emailMapping, 'columnName');
 

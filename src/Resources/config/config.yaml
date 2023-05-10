@@ -1,55 +1,6 @@
-twig:
-    paths:
-        '%kernel.project_dir%/vendor/akki-team/sylius-user-pools-plugin/templates/bundles/SyliusAdminBundle': 'SyliusAdmin'
+imports:
+    - { resource: "packages/packages.yaml" }
 
-sylius_resource:
-    # Override default settings
-    #settings:
-
-    # Configure your resources
-    resources:
-        akki_team.user_pool:
-            driver: doctrine/orm
-            classes:
-                model: Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool\UserPool
-                interface: Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool\UserPoolInterface
-                repository: Akki\Plugin\SyliusChannelSegmentationPlugin\Repository\UserPool\UserPoolRepository
-                form: Akki\Plugin\SyliusChannelSegmentationPlugin\Form\UserPoolType
-
-sylius_ui:
-    events:
-        sylius.admin.channel.form.first_column_content:
-            blocks:
-                user_pool:
-                    template: '@SyliusAdmin/Channel/Form/_userPool.html.twig'
-                    priority: 40
-
-sylius_grid:
-    grids:
-        akki_team_sylius_admin_user_pool:
-            driver:
-                name: doctrine/orm
-                options:
-                    class: Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\UserPool\UserPool
-            fields:
-                name:
-                    type: string
-            filters:
-                name:
-                    type: string
-            actions:
-                main:
-                    create:
-                        type: create
-                item:
-                    update:
-                        type: update
-        sylius_admin_customer:
-            fields:
-                userPool:
-                    type: twig
-                    label: 'akki_team.ui.user_pool'
-                    sortable: false
-                    options:
-                        template: "@SyliusAdmin/Customer/Grid/Field/_userPoolColumn.html.twig"
-
+parameters:
+  akki_validation_group: [sylius, akki]
+  akki.form.type.user_pool.validation_groups: "%akki_validation_group%"

@@ -1,8 +1,4 @@
 services:
-    Akki\Plugin\SyliusChannelSegmentationPlugin\Repository\UserPool\UserPoolRepository: ~
-    
-    Akki\Plugin\SyliusChannelSegmentationPlugin\Repository\UserPool\UserPoolRepositoryInterface: '@Akki\Plugin\SyliusChannelSegmentationPlugin\Repository\UserPool\UserPoolRepository'
-    
     Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContext:
         arguments:
             - '@sylius.context.channel'
@@ -15,21 +11,23 @@ services:
             - '@sylius.canonicalizer'
             - '@Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContextInterface'
 
-    Akki\Plugin\SyliusChannelSegmentationPlugin\Form\UserPoolType:
+    Akki\Plugin\SyliusChannelSegmentationPlugin\Form\ChannelPoolType:
         arguments:
-            $dataClass: '%akki_team.model.user_pool.class%'
-            $validationGroups: '%app.form.type.user_pool.validation_groups%'
+            $dataClass: '%akki.model.channel_pool.class%'
+            $validationGroups: '%akki.form.type.user_pool.validation_groups%'
         tags:
-            - { name: form.type }
+           - { name: form.type }
     
     Akki\Plugin\SyliusChannelSegmentationPlugin\Admin\Menu\AdminMenuListener:
         tags:
             - { name: kernel.event_listener, event: sylius.menu.admin.main, method: addUserPoolTypeEntry }
-    
-    Akki\Plugin\SyliusChannelSegmentationPlugin\Admin\Form\ChannelTypeExtension:
+
+    Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\ChannelPoolChoiceType:
+        arguments:
+            - '@akki.repository.channel_pool'
         tags:
-            - { name: form.type_extension, extended_type: Sylius\Bundle\ChannelBundle\Form\Type\ChannelType }
-    
+            - { name: form.type }
+
     Akki\Plugin\SyliusChannelSegmentationPlugin\Form\CustomerRegistrationExtension:
         arguments:
             $userPoolContext: '@Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContextInterface'
