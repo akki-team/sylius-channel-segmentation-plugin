@@ -21,7 +21,7 @@ security:
     enable_authenticator_manager: true
     providers:
         sylius_shop_user_provider:
-            id: AkkiTeam\SyliusUserPoolsPlugin\Security\UserByUserPoolProvider
+            id: akki.sylius_channel_segmentation_plugin.security.user_channel_pool_provider
 ```
 
 

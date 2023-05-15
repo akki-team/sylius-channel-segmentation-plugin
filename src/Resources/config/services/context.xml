@@ -1,0 +1,10 @@
+<container xmlns="http://symfony.com/schema/dic/services">
+    <services>
+
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\ChannelPoolContext"
+                 id="akki.plugin.sylius_channel_segmentation_plugin.context.channel_pool_context">
+            <argument type="service" id="sylius.context.shopper"/>
+        </service>
+
+    </services>
+</container>
