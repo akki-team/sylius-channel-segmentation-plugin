@@ -1,0 +1,10 @@
+<container xmlns="http://symfony.com/schema/dic/services">
+    <services>
+
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Menu\Admin\ChannelPoolAdminMenuListener"
+                 id="akki.sylius_channel_segmentation_plugin.menu.admin.channel_pool_admin_menu_listener">
+            <tag name="kernel.event_listener" event="sylius.menu.admin.main" method="addChannelPool"/>
+        </service>
+
+    </services>
+</container>

@@ -1,14 +1,15 @@
 <?php
-
 declare(strict_types=1);
 
-namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Admin\Menu;
 
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Menu\Admin;
+
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Admin\Menu\ItemNameCollection;
 use Sylius\Bundle\UiBundle\Menu\Event\MenuBuilderEvent;
 
-class AdminMenuListener
+final class ChannelPoolAdminMenuListener
 {
-    public function addUserPoolTypeEntry(MenuBuilderEvent $event): void
+    public function addChannelPool(MenuBuilderEvent $event): void
     {
         $menu = $event->getMenu();
         $configurationMenu = $menu->getChild('configuration');
