@@ -10,3 +10,8 @@ sylius_ui:
         channel_pool:
           template: '@AkkiSyliusChannelSegmentationPlugin/Channel/Form/_channelPool.html.twig'
           priority: 10
+    sylius.admin.customer.form.first_column:
+      blocks:
+        channel_pool:
+          template: '@AkkiSyliusChannelSegmentationPlugin/Customer/Form/_channelPool.html.twig'
+          priority: 10

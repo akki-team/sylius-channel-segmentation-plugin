@@ -30,5 +30,10 @@
             <tag name="form.type_extension" extended_type="Sylius\Bundle\ChannelBundle\Form\Type\ChannelType"/>
         </service>
 
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\CustomerTypeExtension"
+                 id="akki.sylius_channel_segmentation_plugin.form.type.customer_type_extension">
+            <tag name="form.type_extension" extended_type="Sylius\Bundle\CustomerBundle\Form\Type\CustomerType"/>
+        </service>
+
     </services>
 </container>

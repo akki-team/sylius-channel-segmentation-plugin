@@ -23,7 +23,7 @@ class CustomerClassMetadataLoader implements LoaderInterface
             }
 
             if ($constraint->fields === 'email' || $constraint->fields === 'emailCanonical') {
-                $constraint->fields = ['email', 'emailCanonical', 'userPool'];
+                $constraint->fields = ['email', 'emailCanonical', 'channelPool'];
 
                 return true;
             }

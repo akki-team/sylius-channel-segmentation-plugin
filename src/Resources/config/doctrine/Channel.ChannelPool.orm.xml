@@ -16,7 +16,7 @@
 
         <field name="name" type="string" column="name"/>
 
-        <one-to-many field="channels" target-entity="Sylius\Component\Channel\Model\ChannelInterface" mapped-by="channel"/>
+        <one-to-many field="channels" target-entity="Sylius\Component\Channel\Model\ChannelInterface" mapped-by="channelPool"/>
 
     </mapped-superclass>
 </doctrine-mapping>

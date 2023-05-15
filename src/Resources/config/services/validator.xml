@@ -1,0 +1,8 @@
+<container xmlns="http://symfony.com/schema/dic/services">
+    <services>
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Validator\CustomerClassMetadataLoader"
+                 id="akki.sylius_channel_segmentation_plugin.validator.customer_class_metadata_loader">
+            <tag name="akki.sylius_channel_segmentation_plugin.validator.loader"/>
+        </service>
+    </services>
+</container>

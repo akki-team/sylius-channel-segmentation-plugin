@@ -1,0 +1,11 @@
+<container xmlns="http://symfony.com/schema/dic/services">
+    <services>
+
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\EventListener\Doctrine\CustomerLoadClassMetadataListener"
+                 id="akki.sylius_channel_segmentation_plugin.doctrine.customer_load_class_metadata_listener">
+            <argument type="string">%sylius.model.customer.class%</argument>
+            <tag name="doctrine.event_listener" event="loadClassMetadata"/>
+        </service>
+
+    </services>
+</container>

@@ -21,7 +21,8 @@ final class UniqueChannelPoolType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'multiple' => false
+            'multiple' => false,
+            'required' => false,
         ]);
     }
 

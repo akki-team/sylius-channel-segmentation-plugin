@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Doctrine;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\EventListener\Doctrine;
 
 use Doctrine\ORM\Event\LoadClassMetadataEventArgs;
 use Webmozart\Assert\Assert;
@@ -27,15 +27,13 @@ class CustomerLoadClassMetadataListener
             return;
         }
 
-        return;
-
         $emailMapping = $classMetadata->fieldMappings['email'];
         Assert::keyExists($emailMapping, 'columnName');
 
         $classMetadata->fieldMappings['email']['unique'] = false;
         $classMetadata->table['uniqueConstraints'][] = ['columns' => [
             $emailMapping['columnName'],
-            $classMetadata->associationMappings['userPool']['joinColumns'][0]['name'],
+            $classMetadata->associationMappings['channelPool']['joinColumns'][0]['name'],
         ]];
 
         $emailCanonicalMapping = $classMetadata->fieldMappings['emailCanonical'];
@@ -44,7 +42,7 @@ class CustomerLoadClassMetadataListener
         $classMetadata->fieldMappings['emailCanonical']['unique'] = false;
         $classMetadata->table['uniqueConstraints'][] = ['columns' => [
             $emailCanonicalMapping['columnName'],
-            $classMetadata->associationMappings['userPool']['joinColumns'][0]['name'],
+            $classMetadata->associationMappings['channelPool']['joinColumns'][0]['name'],
         ]];
     }
 }

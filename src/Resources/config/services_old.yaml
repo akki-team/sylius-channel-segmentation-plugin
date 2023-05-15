@@ -22,23 +22,16 @@ services:
             - { name: form.type_extension, extended_type: Sylius\Bundle\CoreBundle\Form\Type\Customer\CustomerRegistrationType }
     
     
-    Akki\Plugin\SyliusChannelSegmentationPlugin\EventListener\CustomerEntityUserPoolAssigner:
-        arguments:
-            $userPoolContext: '@Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContextInterface'
-        tags:
-            - { name: doctrine.orm.entity_listener, event: prePersist, method: assignUserPool, entity: Sylius\Component\Core\Model\Customer }
+    #Akki\Plugin\SyliusChannelSegmentationPlugin\EventListener\CustomerEntityUserPoolAssigner:
+    #    arguments:
+    #        $userPoolContext: '@Akki\Plugin\SyliusChannelSegmentationPlugin\Context\UserPoolContextInterface'
+    #    tags:
+    #        - { name: doctrine.orm.entity_listener, event: prePersist, method: assignUserPool, entity: Sylius\Component\Core\Model\Customer }
+
     
-    Akki\Plugin\SyliusChannelSegmentationPlugin\DependencyInjection\Configurator\ValidatorBuilderConfigurator:
-        arguments:
-            - !tagged_iterator { tag: akki_team_sylius_user_pools_plugin.validator.loader }
-    
-    Akki\Plugin\SyliusChannelSegmentationPlugin\Validator\CustomerClassMetadataLoader:
-        tags:
-            - { name: akki_team_sylius_user_pools_plugin.validator.loader }
-    
-    Akki\Plugin\SyliusChannelSegmentationPlugin\Doctrine\CustomerLoadClassMetadataListener:
-        arguments:
-            $customerClass: '%sylius.model.customer.class%'
-        tags:
-            - { name: 'doctrine.event_listener', event: 'loadClassMetadata' }
+    #Akki\Plugin\SyliusChannelSegmentationPlugin\Doctrine\CustomerLoadClassMetadataListener:
+    #    arguments:
+    #        $customerClass: '%sylius.model.customer.class%'
+    #    tags:
+    #        - { name: 'doctrine.event_listener', event: 'loadClassMetadata' }
 
