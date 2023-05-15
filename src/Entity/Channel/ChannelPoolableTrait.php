@@ -1,0 +1,19 @@
+<?php
+declare(strict_types=1);
+
+
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel;
+
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\UniquePoolableTrait;
+use Doctrine\ORM\Mapping as ORM;
+
+trait ChannelPoolableTrait
+{
+    use UniquePoolableTrait;
+
+    /**
+     * @ORM\ManyToOne(targetEntity="Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPool")
+     * @ORM\JoinColumn(name="channel_pool_id", referencedColumnName="id")
+     */
+    protected ?ChannelPoolInterface $channelPool = null;
+}

@@ -36,6 +36,7 @@ final class ChannelPoolChoiceType extends AbstractType
             'choice_label' => 'name',
             'choice_translation_domain' => false,
             'multiple' => true,
+            'label' => 'akki.ui.channel_pool.label'
 
         ]);
     }

@@ -16,17 +16,7 @@
 
         <field name="name" type="string" column="name"/>
 
-        <many-to-many field="channels" target-entity="Sylius\Component\Channel\Model\ChannelInterface">
-            <join-table name="akki_channel_pool_channel">
-                <join-columns>
-                    <join-column name="channel_pool_id" referenced-column-name="id" nullable="false"
-                                 on-delete="CASCADE"/>
-                </join-columns>
-                <inverse-join-columns>
-                    <join-column name="channel_id" referenced-column-name="id" nullable="false" on-delete="CASCADE"/>
-                </inverse-join-columns>
-            </join-table>
-        </many-to-many>
+        <one-to-many field="channels" target-entity="Sylius\Component\Channel\Model\ChannelInterface" mapped-by="channel"/>
 
     </mapped-superclass>
 </doctrine-mapping>

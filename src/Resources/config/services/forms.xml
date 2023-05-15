@@ -8,15 +8,26 @@
             <tag name="form.type" alias="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\ChannelPoolType"/>
         </service>
 
-        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\User\AdminUserTypeExtension"
-                 id="akki.sylius_channel_segmentation_plugin.form.type.user.admin_user_type_extension">
-            <tag name="form.type_extension" extended_type="Sylius\Bundle\CoreBundle\Form\Type\User\AdminUserType"/>
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\UniqueChannelPoolType"
+                 id="akki.sylius_channel_segmentation_plugin.form.type.unique_channel_pool_choice_type">
+            <tag name="form.type" alias="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\UniqueChannelPoolType"/>
         </service>
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\ChannelPoolChoiceType"
                  id="akki.sylius_channel_segmentation_plugin.form.type.channel_pool_choice_type">
             <argument type="service" id="akki.repository.channel_pool"/>
             <tag name="form.type" alias="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\ChannelPoolChoiceType"/>
+        </service>
+
+
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\User\AdminUserTypeExtension"
+                 id="akki.sylius_channel_segmentation_plugin.form.type.user.admin_user_type_extension">
+            <tag name="form.type_extension" extended_type="Sylius\Bundle\CoreBundle\Form\Type\User\AdminUserType"/>
+        </service>
+
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\ChannelTypeExtension"
+                 id="akki.sylius_channel_segmentation_plugin.form.type.channel_type_extension">
+            <tag name="form.type_extension" extended_type="Sylius\Bundle\ChannelBundle\Form\Type\ChannelType"/>
         </service>
 
     </services>

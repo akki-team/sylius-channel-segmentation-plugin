@@ -9,6 +9,9 @@ akki:
             label: Pool de channels
             new: Créer un pool d'utilisateurs
             edit: Éditer le pool d'utilisateurs
+        channel:
+            channel_pool:
+                label: Pool de channel
     menu:
         admin:
             main:

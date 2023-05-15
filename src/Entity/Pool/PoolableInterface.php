@@ -9,7 +9,6 @@ use Doctrine\Common\Collections\Collection;
 
 interface PoolableInterface
 {
-
     public function addChannelPool(ChannelPoolInterface $channelPool): void;
 
     public function removeChannelPool(ChannelPoolInterface $channelPool): void;
@@ -17,5 +16,4 @@ interface PoolableInterface
     public function getChannelPools(): Collection;
 
     public function hasChannelPool(ChannelPoolInterface $channelPool): bool;
-
 }
