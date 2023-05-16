@@ -1,8 +1,5 @@
 sylius_resource:
-  # Override default settings
-  #settings:
-
-  # Configure your resources#
+  authorization_checker: akki.sylius_channel_segmentation_plugin.security.channel_pool_authorization_checker
   resources:
     akki.channel_pool:
       driver: doctrine/orm

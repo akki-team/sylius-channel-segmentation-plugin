@@ -13,6 +13,9 @@ interface PoolableInterface
 
     public function removeChannelPool(ChannelPoolInterface $channelPool): void;
 
+    /**
+     * @return ChannelPoolInterface[]|Collection
+     */
     public function getChannelPools(): Collection;
 
     public function hasChannelPool(ChannelPoolInterface $channelPool): bool;
