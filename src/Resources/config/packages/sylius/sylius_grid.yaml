@@ -22,12 +22,12 @@ sylius_grid:
         item:
           update:
             type: update
-    #sylius_admin_customer:
-    #  fields:
-    #    userPool:
-    #      type: twig
-    #      label: 'akki_team.ui.user_pool'
-    #      sortable: false
-    #      options:
-    #        template: "@SyliusAdmin/Customer/Grid/Field/_userPoolColumn.html.twig"
+    sylius_admin_customer:
+      fields:
+        channelPool:
+          type: twig
+          label: 'akki.ui.channel_pool.label'
+          sortable: false
+          options:
+            template: "@AkkiSyliusChannelSegmentationPlugin/Customer/Grid/Field/_ChannelPoolColumn.html.twig"
 
