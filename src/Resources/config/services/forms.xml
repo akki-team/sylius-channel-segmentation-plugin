@@ -49,5 +49,12 @@
                  extended_type="Sylius\Bundle\CoreBundle\Form\Type\Grid\Filter\EntitiesFilterType"/>
         </service>
 
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\Grid\Filter\EntityFilterTypeExtension"
+                 id="akki.sylius_channel_segmentation_plugin.form.type.grid.filter.entity_filter_type_extension">
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
+            <tag name="form.type_extension"
+                 extended_type="Sylius\Bundle\GridBundle\Form\Type\Filter\EntityFilterType"/>
+        </service>
+
     </services>
 </container>

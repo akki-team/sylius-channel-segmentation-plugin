@@ -9,7 +9,6 @@ use Doctrine\ORM\EntityRepository;
 use Sylius\Bundle\CoreBundle\Form\Type\Grid\Filter\EntitiesFilterType;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Symfony\Component\Form\AbstractTypeExtension;
-use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 final class EntitiesFilterTypeExtension extends AbstractTypeExtension
@@ -18,11 +17,6 @@ final class EntitiesFilterTypeExtension extends AbstractTypeExtension
         private readonly AdminChannelContextInterface $adminChannelContext
     )
     {
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
-
     }
 
     public function configureOptions(OptionsResolver $resolver): void
