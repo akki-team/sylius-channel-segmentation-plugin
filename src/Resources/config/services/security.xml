@@ -12,6 +12,7 @@
             <argument type="service" id="service_container"/>
             <argument type="service" id="sylius.resource_controller.single_resource_provider"/>
             <argument type="service" id="security.helper"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.provider.resource_channel_aware_provider"/>
         </service>
 
     </services>

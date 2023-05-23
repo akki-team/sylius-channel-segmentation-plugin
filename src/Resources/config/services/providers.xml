@@ -1,0 +1,9 @@
+<container xmlns="http://symfony.com/schema/dic/services">
+    <services>
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Provider\ResourceChannelAwareProvider" id="akki.sylius_channel_segmentation_plugin.provider.resource_channel_aware_provider">
+        </service>
+
+        <service id="Akki\Plugin\SyliusChannelSegmentationPlugin\Provider\ResourceChannelAwareProviderInterface"
+                 alias="akki.sylius_channel_segmentation_plugin.provider.resource_channel_aware_provider" />
+    </services>
+</container>

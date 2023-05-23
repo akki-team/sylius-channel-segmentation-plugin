@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Security;
 
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\PoolableInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Provider\ResourceChannelAwareProviderInterface;
 use Sylius\Bundle\ResourceBundle\Controller\AuthorizationCheckerInterface;
 use Sylius\Bundle\ResourceBundle\Controller\RequestConfiguration;
 use Sylius\Bundle\ResourceBundle\Controller\SingleResourceProviderInterface;
 use Sylius\Component\Channel\Model\ChannelAwareInterface;
 use Sylius\Component\Channel\Model\ChannelsAwareInterface;
 use Sylius\Component\Core\Model\AdminUser;
+use Sylius\Component\Resource\Model\ResourceInterface;
 use Sylius\Component\Resource\Repository\RepositoryInterface;
 use Sylius\Component\Resource\ResourceActions;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -19,9 +21,10 @@ use Symfony\Component\Security\Core\Security;
 final class ChannelPoolAuthorizationChecker implements AuthorizationCheckerInterface
 {
     public function __construct(
-        private readonly ContainerInterface              $container,
-        private readonly SingleResourceProviderInterface $singleResourceProvider,
-        private readonly Security                        $security
+        private readonly ContainerInterface                    $container,
+        private readonly SingleResourceProviderInterface       $singleResourceProvider,
+        private readonly Security                              $security,
+        private readonly ResourceChannelAwareProviderInterface $resourceChannelAwareProvider
     )
     {
     }
@@ -36,8 +39,11 @@ final class ChannelPoolAuthorizationChecker implements AuthorizationCheckerInter
         $repository = $this->container->get($configuration->getMetadata()->getServiceId('repository'));
         $resource = $this->singleResourceProvider->get($configuration, $repository);
 
-        //Si on a pas la notion de channel sur l'entité, alors on ignore la vérification avec le pool de channel
-        if (false === $resource instanceof ChannelsAwareInterface && false === $resource instanceof ChannelAwareInterface) {
+        //A partir de la resource, on essaye de trouver à partir de l'entité si on a une entité liée qui est ChannelAware
+        //La resource peut être ChannelAware.
+        $resourceChannelAware = $this->resourceChannelAwareProvider->provide($resource);
+
+        if (null === $resourceChannelAware) {
             return true;
         }
 
@@ -47,11 +53,11 @@ final class ChannelPoolAuthorizationChecker implements AuthorizationCheckerInter
         foreach ($user->getChannelPools() as $channelPool) {
             foreach ($channelPool->getChannels() as $channel) {
 
-                if ($resource instanceof ChannelsAwareInterface && true === $resource->hasChannel($channel)) {
+                if ($resourceChannelAware instanceof ChannelsAwareInterface && true === $resourceChannelAware->hasChannel($channel)) {
                     return true;
                 }
 
-                if ($resource instanceof ChannelAwareInterface && $channel === $resource->getChannel()) {
+                if ($resourceChannelAware instanceof ChannelAwareInterface && $channel === $resourceChannelAware->getChannel()) {
                     return true;
                 }
             }
