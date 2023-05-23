@@ -23,6 +23,20 @@
         </service>
 
         <service
+                class="Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering\ChannelPoolAwareChannelFiltersApplicator"
+                id="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_aware_channel_filters_applicator">
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context"/>
+            <tag name="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_filters_applicator"/>
+        </service>
+
+        <service
+                class="Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering\ChannelPoolsAwareChannelFiltersApplicator"
+                id="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pools_aware_channel_filters_applicator">
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context"/>
+            <tag name="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_filters_applicator"/>
+        </service>
+
+        <service
                 class="Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering\OrderAwareChannelFiltersApplicator"
                 id="akki.sylius_channel_segmentation_plugin.grid.filtering.order_aware_channel_pool_filters_applicator">
             <tag name="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_filters_applicator"/>

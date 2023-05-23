@@ -30,4 +30,14 @@ sylius_grid:
           sortable: false
           options:
             template: "@AkkiSyliusChannelSegmentationPlugin/Customer/Grid/Field/_ChannelPoolColumn.html.twig"
+    sylius_admin_admin_user:
+      filters:
+        channelPool:
+          type: entities
+          label: akki.ui.channel_pool.label
+          form_options:
+            class: Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPool
+          options:
+            field: channelPools.id
+          enabled: true
 
