@@ -28,7 +28,7 @@ final class ChannelPoolAuthorizationChecker implements AuthorizationCheckerInter
 
     public function isGranted(RequestConfiguration $configuration, string $permission): bool
     {
-        if (true === in_array($this->getPermissionAction($permission), [ResourceActions::INDEX])) {
+        if (true === in_array($this->getPermissionAction($permission), [ResourceActions::INDEX, ResourceActions::CREATE])) {
             return true;
         }
 
