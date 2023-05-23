@@ -1,0 +1,12 @@
+<container xmlns="http://symfony.com/schema/dic/services">
+    <services>
+
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering\ChannelPoolFiltersApplicator"
+                 id="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_filters_applicator"
+                 decorates="sylius.grid.filters_applicator">
+            <argument type="service" id=".inner"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
+        </service>
+
+    </services>
+</container>
