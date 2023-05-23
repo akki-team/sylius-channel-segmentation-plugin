@@ -5,10 +5,7 @@ declare(strict_types=1);
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering;
 
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelContextInterface;
-use ReflectionClass;
-use Sylius\Component\Channel\Model\ChannelAwareInterface;
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Channel\Model\ChannelsAwareInterface;
+use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Grid\Data\DataSourceInterface;
 use Sylius\Component\Grid\Definition\Grid;
 use Sylius\Component\Grid\Filtering\FiltersApplicatorInterface;
@@ -18,7 +15,9 @@ final class ChannelPoolFiltersApplicator implements FiltersApplicatorInterface
 {
     public function __construct(
         private readonly FiltersApplicatorInterface   $decorated,
-        private readonly AdminChannelContextInterface $adminChannelContext
+        private readonly AdminChannelContextInterface $adminChannelContext,
+        /** @var ChannelFiltersApplicatorInterface[] $filters */
+        private readonly iterable                     $filters
     )
     {
     }
@@ -33,23 +32,15 @@ final class ChannelPoolFiltersApplicator implements FiltersApplicatorInterface
             return;
         }
 
-        $class = new ReflectionClass($driverConfiguration['class']);
-        $expr = $dataSource->getExpressionBuilder();
+        $class = $driverConfiguration['class'];
         $channelIds = array_map(static fn(ChannelInterface $channel) => $channel->getId(), $this->adminChannelContext->getChannels());
 
-        //Si l'entité peut avoir plusieurs channels, on restreint dessus
-        if (true === $class->implementsInterface(ChannelsAwareInterface::class)) {
-            $dataSource->restrict($expr->in('channels.id', $channelIds));
-            return;
+        foreach ($this->filters as $filter) {
+            if (true === $filter->supports($class)) {
+                $filter->apply($dataSource, $channelIds);
+                break;
+            }
         }
-
-        //Si l'entité peut avoir un seul channel, on restreint dessus
-        if (true === $class->implementsInterface(ChannelAwareInterface::class)) {
-            $dataSource->restrict($expr->in('channel.id', $channelIds));
-            return;
-        }
-
-        //Est-ce qu'on fait deux décorators ? Une chaine de responsabilté pour appliquer le filtre ? Too much ?
     }
 
 }

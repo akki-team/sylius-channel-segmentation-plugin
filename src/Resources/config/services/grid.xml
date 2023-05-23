@@ -6,6 +6,26 @@
                  decorates="sylius.grid.filters_applicator">
             <argument type="service" id=".inner"/>
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
+            <argument type="tagged_iterator"
+                      tag="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_filters_applicator"/>
+        </service>
+
+        <service
+                class="Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering\ChannelAwareChannelFiltersApplicator"
+                id="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_aware_channel_pool_filters_applicator">
+            <tag name="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_filters_applicator"/>
+        </service>
+
+        <service
+                class="Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering\ChannelsAwareChannelFiltersApplicator"
+                id="akki.sylius_channel_segmentation_plugin.grid.filtering.channels_aware_channel_pool_filters_applicator">
+            <tag name="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_filters_applicator"/>
+        </service>
+
+        <service
+                class="Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering\OrderAwareChannelFiltersApplicator"
+                id="akki.sylius_channel_segmentation_plugin.grid.filtering.order_aware_channel_pool_filters_applicator">
+            <tag name="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_filters_applicator"/>
         </service>
 
     </services>
