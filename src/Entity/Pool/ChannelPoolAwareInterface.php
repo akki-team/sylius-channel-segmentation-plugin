@@ -6,7 +6,7 @@ namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool;
 
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPoolInterface;
 
-interface UniquePoolableInterface
+interface ChannelPoolAwareInterface
 {
     public function getChannelPool(): ?ChannelPoolInterface;
 

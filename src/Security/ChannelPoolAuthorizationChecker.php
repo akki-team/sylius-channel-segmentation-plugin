@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Security;
 
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\PoolableInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolsAwareInterface;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Provider\ResourceChannelAwareProviderInterface;
 use Sylius\Bundle\ResourceBundle\Controller\AuthorizationCheckerInterface;
 use Sylius\Bundle\ResourceBundle\Controller\RequestConfiguration;
@@ -47,7 +47,7 @@ final class ChannelPoolAuthorizationChecker implements AuthorizationCheckerInter
             return true;
         }
 
-        /** @var AdminUser|PoolableInterface $user */
+        /** @var AdminUser|ChannelPoolsAwareInterface $user */
         $user = $this->security->getUser();
 
         foreach ($user->getChannelPools() as $channelPool) {

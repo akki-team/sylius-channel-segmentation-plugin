@@ -8,7 +8,7 @@ use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPoolInterf
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 
-trait PoolableTrait
+trait ChannelPoolsTrait
 {
     protected Collection $channelPools;
 

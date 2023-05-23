@@ -7,7 +7,7 @@ namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPoolInterface;
 use Doctrine\ORM\Mapping as ORM;
 
-trait UniquePoolableTrait
+trait ChannelPoolTrait
 {
     /**
      * @ORM\ManyToOne(targetEntity="Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPool")

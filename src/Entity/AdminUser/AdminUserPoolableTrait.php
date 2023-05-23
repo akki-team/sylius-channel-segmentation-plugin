@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\AdminUser;
 
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\PoolableTrait;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolsTrait;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 trait AdminUserPoolableTrait
 {
-    use PoolableTrait;
+    use ChannelPoolsTrait;
 
     /**
      * @ORM\ManyToMany(targetEntity="Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPool")

@@ -7,7 +7,7 @@ namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPoolInterface;
 use Doctrine\Common\Collections\Collection;
 
-interface PoolableInterface
+interface ChannelPoolsAwareInterface
 {
     public function addChannelPool(ChannelPoolInterface $channelPool): void;
 

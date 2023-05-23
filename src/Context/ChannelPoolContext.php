@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Context;
 
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPoolInterface;
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\UniquePoolableInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolAwareInterface;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 
 final class ChannelPoolContext implements ChannelPoolContextInterface
@@ -20,7 +20,7 @@ final class ChannelPoolContext implements ChannelPoolContextInterface
     {
         $channel = $this->channelContext->getChannel();
 
-        if (false === $channel instanceof UniquePoolableInterface) {
+        if (false === $channel instanceof ChannelPoolAwareInterface) {
             return null;
         }
 

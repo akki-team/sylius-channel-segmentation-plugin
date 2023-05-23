@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Context;
 
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\PoolableInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolsAwareInterface;
 use Sylius\Component\Core\Model\AdminUserInterface;
 use Symfony\Component\Security\Core\Security;
 
@@ -24,7 +24,7 @@ final class AdminChannelPoolContext implements AdminChannelPoolContextInterface
             throw new \Exception("User is not an Admin user");
         }
 
-        if (false === $user instanceof PoolableInterface) {
+        if (false === $user instanceof ChannelPoolsAwareInterface) {
             return [];
         }
 

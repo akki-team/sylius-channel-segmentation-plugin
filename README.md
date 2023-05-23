@@ -36,13 +36,13 @@ Pour utiliser la notion de segmentation par channel, il faut modifier les entit√
 ### Channel
 
 ```php
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\PoolableInterface;
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\PoolableTrait;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolsAwareInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolsTrait;
 
-class Channel extends BaseChannel implements PoolableInterface
+class Channel extends BaseChannel implements ChannelPoolsAwareInterface
 {
-    use PoolableTrait {
-        PoolableTrait::__construct as protected initializeChannelPoolsCollection;
+    use ChannelPoolsTrait {
+        ChannelPoolsTrait::__construct as protected initializeChannelPoolsCollection;
     }
 
     public function __construct()
@@ -56,13 +56,13 @@ class Channel extends BaseChannel implements PoolableInterface
 ### AdminUser
 
 ```php
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\PoolableInterface;
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\PoolableTrait;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolsAwareInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolsTrait;
 
-class AdminUser extends BaseAdminUser implements PoolableInterface
+class AdminUser extends BaseAdminUser implements ChannelPoolsAwareInterface
 {
-    use PoolableTrait {
-        PoolableTrait::__construct as protected initializeChannelPoolsCollection;
+    use ChannelPoolsTrait {
+        ChannelPoolsTrait::__construct as protected initializeChannelPoolsCollection;
     }
 
     public function __construct()
