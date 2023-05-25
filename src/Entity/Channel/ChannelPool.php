@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel;
 
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolAwareInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Channel\Model\ChannelInterface;
@@ -57,6 +58,10 @@ class ChannelPool implements ChannelPoolInterface
     {
         if (!$this->channels->contains($channel)) {
             $this->channels->add($channel);
+
+            if (true === $channel instanceof ChannelPoolAwareInterface) {
+                $channel->setChannelPool($this);
+            }
         }
     }
 
@@ -64,6 +69,10 @@ class ChannelPool implements ChannelPoolInterface
     {
         if ($this->channels->contains($channel)) {
             $this->channels->removeElement($channel);
+
+            if (true === $channel instanceof ChannelPoolAwareInterface) {
+                $channel->setChannelPool(null);
+            }
         }
     }
 

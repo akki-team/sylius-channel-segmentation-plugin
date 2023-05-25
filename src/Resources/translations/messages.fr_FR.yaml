@@ -4,7 +4,15 @@ sylius:
             user_pool: Pool d'utilisateurs
 
 akki:
+    channel_pool:
+        code:
+            label: Code
+        name:
+            label: Nom
     ui:
+        new_channel_pool: Nouveau pool de channel
+        edit_channel_pool: Modifier pool de channel
+        channel_pools: Pool de channels
         channel_pool:
             label: Pool de channels
             new: Créer un pool d'utilisateurs

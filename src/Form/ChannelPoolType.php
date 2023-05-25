@@ -15,11 +15,13 @@ class ChannelPoolType extends AbstractResourceType
     {
         $builder
             ->add('code', TextType::class, [
+                'label' => 'akki.channel_pool.code.label',
                 'constraints' => [
                     new NotBlank()
                 ]
             ])
             ->add('name', TextType::class, [
+                'label' => 'akki.channel_pool.name.label',
                 'constraints' => [
                     new NotBlank()
                 ]
