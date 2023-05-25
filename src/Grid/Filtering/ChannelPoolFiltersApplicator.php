@@ -15,7 +15,6 @@ final class ChannelPoolFiltersApplicator implements FiltersApplicatorInterface
 {
     public function __construct(
         private readonly FiltersApplicatorInterface   $decorated,
-        private readonly AdminChannelContextInterface $adminChannelContext,
         /** @var ChannelFiltersApplicatorInterface[] $filters */
         private readonly iterable                     $filters
     )
@@ -33,11 +32,10 @@ final class ChannelPoolFiltersApplicator implements FiltersApplicatorInterface
         }
 
         $class = $driverConfiguration['class'];
-        $channelIds = array_map(static fn(ChannelInterface $channel) => $channel->getId(), $this->adminChannelContext->getChannels());
 
         foreach ($this->filters as $filter) {
             if (true === $filter->supports($class)) {
-                $filter->apply($dataSource, $channelIds);
+                $filter->apply($dataSource);
                 break;
             }
         }

@@ -12,4 +12,6 @@ interface AdminChannelPoolContextInterface
      * @return ChannelPoolInterface[]
      */
     public function getChannelPools(): array;
+
+    public function hasChannelPools():bool;
 }

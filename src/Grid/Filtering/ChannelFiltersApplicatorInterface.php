@@ -8,7 +8,7 @@ use Sylius\Component\Grid\Data\DataSourceInterface;
 
 interface ChannelFiltersApplicatorInterface
 {
-    public function apply(DataSourceInterface $dataSource, array $channelIds): void;
+    public function apply(DataSourceInterface $dataSource): void;
 
     public function supports(string $class): bool;
 }

@@ -12,20 +12,22 @@ use Sylius\Component\Grid\Data\DataSourceInterface;
 final class ChannelPoolAwareChannelFiltersApplicator implements ChannelFiltersApplicatorInterface
 {
     public function __construct(
-        private readonly AdminChannelPoolContextInterface $adminChannelPoolContext)
+        private readonly AdminChannelPoolContextInterface $adminChannelPoolContext
+    )
     {
     }
 
-    public function apply(DataSourceInterface $dataSource, array $channelIds): void
+    public function apply(DataSourceInterface $dataSource): void
     {
-        $expr = $dataSource->getExpressionBuilder();
 
-        if(false === empty($channelIds)) {
-            $channelPoolIds = array_map(static fn(ChannelPoolInterface $channelPool) => $channelPool->getId(), $this->adminChannelPoolContext->getChannelPools());
-            $dataSource->restrict($expr->in('channelPool.id', $channelPoolIds));
-        }else{
-            $dataSource->restrict($expr->in('channelPool.id', [0]));
+        $expr = $dataSource->getExpressionBuilder();
+        $channelPools = array_map(static fn(ChannelPoolInterface $channelPool) => $channelPool->getId(), $this->adminChannelPoolContext->getChannelPools());
+
+        if (true === empty($channelPools)) {
+            return;
         }
+
+        $dataSource->restrict($expr->in('channelPool.id', $channelPools));
     }
 
     public function supports(string $class): bool

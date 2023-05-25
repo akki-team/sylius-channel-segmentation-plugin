@@ -31,4 +31,10 @@ final class AdminChannelPoolContext implements AdminChannelPoolContextInterface
         return $user->getChannelPools()->toArray();
     }
 
+    public function hasChannelPools(): bool
+    {
+        return false === empty($this->getChannelPools());
+    }
+
+
 }

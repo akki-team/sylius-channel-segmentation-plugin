@@ -17,7 +17,7 @@ final class ChannelPoolsAwareChannelFiltersApplicator implements ChannelFiltersA
     {
     }
 
-    public function apply(DataSourceInterface $dataSource, array $channelIds): void
+    public function apply(DataSourceInterface $dataSource): void
     {
         $expr = $dataSource->getExpressionBuilder();
         $channelPoolIds = array_map(static fn(ChannelPoolInterface $channelPool) => $channelPool->getId(), $this->adminChannelPoolContext->getChannelPools());

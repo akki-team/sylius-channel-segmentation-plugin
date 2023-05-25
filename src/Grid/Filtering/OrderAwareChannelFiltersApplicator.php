@@ -4,21 +4,29 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering;
 
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelContextInterface;
+use Sylius\Component\Channel\Model\ChannelInterface;
 use Sylius\Component\Grid\Data\DataSourceInterface;
 use Sylius\Component\Order\Model\OrderAwareInterface;
 
 final class OrderAwareChannelFiltersApplicator implements ChannelFiltersApplicatorInterface
 {
-    public function apply(DataSourceInterface $dataSource, array $channelIds): void
+    public function __construct(
+        private readonly AdminChannelContextInterface $adminChannelContext
+    )
+    {
+    }
+
+    public function apply(DataSourceInterface $dataSource): void
     {
         $expr = $dataSource->getExpressionBuilder();
+        $channels = array_map(static fn(ChannelInterface $channel) => $channel->getId(), $this->adminChannelContext->getChannels());
 
-        if (false === empty($channelIds)) {
-            $dataSource->restrict($expr->in('order.channel', $channelIds));
-        }else{
-            $dataSource->restrict($expr->in('order.channel', [0]));
+        if (true === empty($channels)) {
+            return;
         }
 
+        $dataSource->restrict($expr->in('order.channel', $channels));
     }
 
     public function supports(string $class): bool

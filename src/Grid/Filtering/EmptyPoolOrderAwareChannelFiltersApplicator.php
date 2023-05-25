@@ -1,0 +1,32 @@
+<?php
+
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering;
+
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelContextInterface;
+use Sylius\Component\Grid\Data\DataSourceInterface;
+
+final class EmptyPoolOrderAwareChannelFiltersApplicator implements ChannelFiltersApplicatorInterface
+{
+    public function __construct(
+        private readonly ChannelFiltersApplicatorInterface $decorated,
+        private readonly AdminChannelContextInterface      $adminChannelContext
+    )
+    {
+    }
+
+    public function apply(DataSourceInterface $dataSource): void
+    {
+        if (true === $this->adminChannelContext->hasChannels()) {
+            $this->decorated->apply($dataSource);
+        }
+
+        $expr = $dataSource->getExpressionBuilder();
+        $dataSource->restrict($expr->in('order.channel', [0]));
+    }
+
+    public function supports(string $class): bool
+    {
+        return $this->decorated->supports($class);
+    }
+
+}

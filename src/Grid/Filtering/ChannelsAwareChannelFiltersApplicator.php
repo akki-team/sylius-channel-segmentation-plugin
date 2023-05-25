@@ -4,19 +4,30 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering;
 
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelContextInterface;
+use Sylius\Component\Channel\Model\ChannelInterface;
 use Sylius\Component\Channel\Model\ChannelsAwareInterface;
 use Sylius\Component\Grid\Data\DataSourceInterface;
 
 final class ChannelsAwareChannelFiltersApplicator implements ChannelFiltersApplicatorInterface
 {
-    public function apply(DataSourceInterface $dataSource, array $channelIds): void
+    public function __construct(
+        private readonly AdminChannelContextInterface $adminChannelContext
+    )
+    {
+    }
+
+    public function apply(DataSourceInterface $dataSource): void
     {
         $expr = $dataSource->getExpressionBuilder();
-        if (false === empty($channelIds)) {
-            $dataSource->restrict($expr->in('channels.id', $channelIds));
-        } else {
-            $dataSource->restrict($expr->in('channels.id', [0]));
+        $channels = array_map(static fn(ChannelInterface $channel) => $channel->getId(), $this->adminChannelContext->getChannels());
+
+        if (true === empty($channels)) {
+            return;
         }
+
+        $dataSource->restrict($expr->in('channels.id', $channels));
+
     }
 
     public function supports(string $class): bool
