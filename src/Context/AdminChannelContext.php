@@ -23,4 +23,9 @@ final class AdminChannelContext implements AdminChannelContextInterface
         return array_unique($channels);
     }
 
+    public function hasChannels(): bool
+    {
+        return false === empty($this->getChannels());
+    }
+
 }

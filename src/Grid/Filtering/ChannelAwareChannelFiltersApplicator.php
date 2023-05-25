@@ -13,7 +13,11 @@ final class ChannelAwareChannelFiltersApplicator implements ChannelFiltersApplic
     {
         $expr = $dataSource->getExpressionBuilder();
 
-        $dataSource->restrict($expr->in('channel.id', $channelIds));
+        if (false === empty($channelIds)) {
+            $dataSource->restrict($expr->in('channel.id', $channelIds));
+        }else{
+            $dataSource->restrict($expr->in('channel.id', [0]));
+        }
     }
 
     public function supports(string $class): bool

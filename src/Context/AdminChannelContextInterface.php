@@ -7,4 +7,6 @@ namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Context;
 interface AdminChannelContextInterface
 {
     public function getChannels(): array;
+
+    public function hasChannels(): bool;
 }

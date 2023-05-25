@@ -24,7 +24,14 @@ final class EntitiesFilterTypeExtension extends AbstractTypeExtension
         $resolver
             ->setDefault('query_builder', function (EntityRepository $repository) {
                 $qb = $repository->createQueryBuilder('c');
-                return $qb->andWhere($qb->expr()->in('c.id', array_map(static fn(ChannelInterface $channel) => $channel->getId(), $this->adminChannelContext->getChannels())));
+
+                if (true === $this->adminChannelContext->hasChannels()) {
+                    $expression = $qb->expr()->in('c.id', array_map(static fn(ChannelInterface $channel) => $channel->getId(), $this->adminChannelContext->getChannels()));
+                } else {
+                    $expression = $qb->expr()->in('c.id', [0]);
+                }
+
+                return $qb->andWhere($expression);
             });
     }
 
