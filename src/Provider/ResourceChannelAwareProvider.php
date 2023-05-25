@@ -28,12 +28,19 @@ final class ResourceChannelAwareProvider implements ResourceChannelAwareProvider
         $reflection = new \ReflectionClass($resource);
 
         foreach ($reflection->getProperties() as $reflectionProperty) {
+            $type = $reflectionProperty->getType();
 
-            $propertyValue = $reflectionProperty->getValue($resource);
-
-            if (false === $propertyValue instanceof ResourceInterface) {
+            if (null === $type) {
                 continue;
             }
+
+            $typeReflection = new \ReflectionClass($type);
+
+            if (false === $typeReflection->implementsInterface(ResourceInterface::class)) {
+                continue;
+            }
+
+            $propertyValue = $reflectionProperty->getValue();
 
             if (true === $this->isResourceAlreadyInspected($propertyValue)) {
                 continue;
