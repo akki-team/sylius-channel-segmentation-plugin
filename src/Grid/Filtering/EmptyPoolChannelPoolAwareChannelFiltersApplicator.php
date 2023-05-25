@@ -18,6 +18,7 @@ final class EmptyPoolChannelPoolAwareChannelFiltersApplicator implements Channel
     {
         if (true === $this->adminChannelPoolContext->hasChannelPools()) {
             $this->decorated->apply($dataSource);
+            return;
         }
 
         $expr = $dataSource->getExpressionBuilder();
