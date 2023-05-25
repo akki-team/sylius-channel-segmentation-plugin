@@ -23,7 +23,7 @@ class CustomerLoadClassMetadataListener
     {
         $classMetadata = $eventArgs->getClassMetadata();
 
-        if ($classMetadata->getName() !== $this->customerClass) {
+        if ($classMetadata->getName() !== $this->customerClass || false === $classMetadata->hasAssociation('channelPool')) {
             return;
         }
 
