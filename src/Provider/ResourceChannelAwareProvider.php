@@ -7,6 +7,7 @@ namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Provider;
 use Sylius\Component\Channel\Model\ChannelAwareInterface;
 use Sylius\Component\Channel\Model\ChannelsAwareInterface;
 use Sylius\Component\Resource\Model\ResourceInterface;
+use Symfony\Component\PropertyAccess\PropertyAccess;
 
 final class ResourceChannelAwareProvider implements ResourceChannelAwareProviderInterface
 {
@@ -25,28 +26,18 @@ final class ResourceChannelAwareProvider implements ResourceChannelAwareProvider
             return $resource;
         }
 
+        $propertyAccessor = PropertyAccess::createPropertyAccessor();
         $reflection = new \ReflectionClass($resource);
 
         foreach ($reflection->getProperties() as $reflectionProperty) {
-            $type = $reflectionProperty->getType();
+            $propertyName = $reflectionProperty->getName();
+            $value = $propertyAccessor->getValue($resource, $propertyName);
 
-            if (null === $type) {
+            if (false === $value instanceof ResourceInterface) {
                 continue;
             }
 
-            $typeReflection = new \ReflectionClass($type);
-
-            if (false === $typeReflection->implementsInterface(ResourceInterface::class)) {
-                continue;
-            }
-
-            $propertyValue = $reflectionProperty->getValue();
-
-            if (true === $this->isResourceAlreadyInspected($propertyValue)) {
-                continue;
-            }
-
-            return $this->provide($propertyValue);
+            return $this->provide($value);
         }
 
         return null;
