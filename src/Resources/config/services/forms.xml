@@ -30,6 +30,12 @@
             <tag name="form.type_extension" extended_type="Sylius\Bundle\ChannelBundle\Form\Type\ChannelType"/>
         </service>
 
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\ChannelCollectionTypeExtension"
+                 id="akki.sylius_channel_segmentation_plugin.form.type.channel_collection_type_extension">
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
+            <tag name="form.type_extension" extended_type="Sylius\Bundle\CoreBundle\Form\Type\ChannelCollectionType"/>
+        </service>
+
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\ChannelChoiceTypeExtension"
                  id="akki.sylius_channel_segmentation_plugin.form.type.channel_choice_type_extension">
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
