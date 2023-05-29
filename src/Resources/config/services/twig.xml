@@ -1,0 +1,12 @@
+<container xmlns="http://symfony.com/schema/dic/services">
+    <services>
+
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Twig\ChannelPoolExtension"
+                 id="akki.sylius_channel_segmentation_plugin.twig.channel_pool_extension">
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
+            <tag name="twig.extension"/>
+
+        </service>
+
+    </services>
+</container>

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Context;
 
+use Sylius\Component\Core\Model\ChannelInterface;
+
 final class AdminChannelContext implements AdminChannelContextInterface
 {
     public function __construct(
@@ -28,4 +30,8 @@ final class AdminChannelContext implements AdminChannelContextInterface
         return false === empty($this->getChannels());
     }
 
+    public function hasChannel(ChannelInterface $channel): bool
+    {
+        return true === in_array($channel, $this->getChannels());
+    }
 }

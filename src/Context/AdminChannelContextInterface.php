@@ -12,4 +12,6 @@ interface AdminChannelContextInterface
     public function getChannels(): array;
 
     public function hasChannels(): bool;
+
+    public function hasChannel(ChannelInterface $channel): bool;
 }
