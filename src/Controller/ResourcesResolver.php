@@ -22,7 +22,7 @@ final class ResourcesResolver implements ResourcesResolverInterface
 
     public function getResources(RequestConfiguration $requestConfiguration, RepositoryInterface $repository): array
     {
-        return array_filter($this->decorated->getResources($requestConfiguration, $repository), function ($resource) {
+        $resources = array_filter($this->decorated->getResources($requestConfiguration, $repository), function ($resource) {
             if (false === $resource instanceof ChannelsAwareInterface && false === $resource instanceof ChannelAwareInterface) {
                 return true;
             }
@@ -41,6 +41,9 @@ final class ResourcesResolver implements ResourcesResolverInterface
 
             return false;
         });
+
+        //On est obligé de recalculer les clés, parce que sinon ça fait planter la partie Taxonomie d'une fiche produit
+        return array_values($resources);
     }
 
 }
