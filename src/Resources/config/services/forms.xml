@@ -35,6 +35,11 @@
             <tag name="form.type_extension" extended_type="Sylius\Bundle\CustomerBundle\Form\Type\CustomerType"/>
         </service>
 
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\Taxonomy\TaxonTypeExtension"
+                 id="akki.sylius_channel_segmentation_plugin.form.type.taxonomy.taxon_type_extension">
+            <tag name="form.type_extension" extended_type="Sylius\Bundle\TaxonomyBundle\Form\Type\TaxonType"/>
+        </service>
+
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\Customer\CustomerRegistrationExtension"
                  id="akki.sylius_channel_segmentation_plugin.form.type.customer.customer_registration_extension">
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.channel_pool_context"/>

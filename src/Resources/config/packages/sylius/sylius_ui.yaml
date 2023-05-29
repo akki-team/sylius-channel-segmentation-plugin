@@ -15,3 +15,13 @@ sylius_ui:
         channel_pool:
           template: '@AkkiSyliusChannelSegmentationPlugin/Customer/Form/_channelPool.html.twig'
           priority: 10
+    sylius.admin.taxon.create.form:
+      blocks:
+        channels:
+          template: '@AkkiSyliusChannelSegmentationPlugin/Taxon/Form/_channels.html.twig'
+          priority: 8
+    sylius.admin.taxon.update.form:
+      blocks:
+        channels:
+          template: '@AkkiSyliusChannelSegmentationPlugin/Taxon/Form/_channels.html.twig'
+          priority: 8

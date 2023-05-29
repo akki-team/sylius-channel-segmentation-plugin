@@ -86,6 +86,25 @@ class Customer extends BaseCustomer implements ChannelPoolAwareInterface
 }
 ```
 
+Ajouter la notion de Channel sur l'entité `App\Entity\Taxonomy\Taxon.php` :
+```php
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelsAwareTrait;
+use Sylius\Component\Channel\Model\ChannelsAwareInterface;
+
+class Taxon extends BaseTaxon implements ChannelsAwareInterface
+{
+    use ChannelsAwareTrait {
+        ChannelsAwareTrait::__construct as protected initializeChannelsCollection;
+    }
+    
+    public function __construct()
+    {
+        parent::__construct();
+        $this->initializeChannelsCollection();
+    }
+}
+```
+
 \
 Générer et exécuter les migrations
 
