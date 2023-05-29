@@ -25,18 +25,3 @@ sylius_ui:
         channels:
           template: '@AkkiSyliusChannelSegmentationPlugin/Taxon/Form/_channels.html.twig'
           priority: 8
-    sylius.admin.taxon.create.taxon_tree:
-      blocks:
-        tree:
-          template: "@AkkiSyliusChannelSegmentationPlugin/Taxon/_taxonTree.html.twig"
-          priority: 10
-    sylius.admin.taxon.update.taxon_tree:
-      blocks:
-        tree:
-          template: "@AkkiSyliusChannelSegmentationPlugin/Taxon/_taxonTree.html.twig"
-          priority: 10
-    sylius.admin.product.index.content.sidebar:
-      blocks:
-        content:
-          template: "@AkkiSyliusChannelSegmentationPlugin/Product/Index/Content/_taxonTree.html.twig"
-          priority: 10
