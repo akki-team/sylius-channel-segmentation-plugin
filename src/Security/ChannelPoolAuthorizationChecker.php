@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Security;
 
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminUserContextInterface;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolsAwareInterface;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Provider\ResourceChannelAwareProviderInterface;
 use Sylius\Bundle\ResourceBundle\Controller\AuthorizationCheckerInterface;
@@ -22,6 +23,7 @@ final class ChannelPoolAuthorizationChecker implements AuthorizationCheckerInter
 {
     public function __construct(
         private readonly ContainerInterface                    $container,
+        private readonly AdminUserContextInterface             $adminUserContext,
         private readonly SingleResourceProviderInterface       $singleResourceProvider,
         private readonly Security                              $security,
         private readonly ResourceChannelAwareProviderInterface $resourceChannelAwareProvider
@@ -31,6 +33,10 @@ final class ChannelPoolAuthorizationChecker implements AuthorizationCheckerInter
 
     public function isGranted(RequestConfiguration $configuration, string $permission): bool
     {
+        if (true === $this->adminUserContext->isSuperAdministrator()) {
+            return true;
+        }
+
         if (true === in_array($this->getPermissionAction($permission), [ResourceActions::INDEX, ResourceActions::CREATE])) {
             return true;
         }

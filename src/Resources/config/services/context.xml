@@ -12,7 +12,7 @@
         </service>
 
         <service id="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelPoolContextInterface"
-                 alias="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context" />
+                 alias="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context"/>
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelContext"
                  id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context">
@@ -20,7 +20,16 @@
         </service>
 
         <service id="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelContextInterface"
-                 alias="akki.sylius_channel_segmentation_plugin.context.admin_channel_context" />
+                 alias="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
+
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminUserContext"
+                 id="akki.sylius_channel_segmentation_plugin.context.admin_user_context">
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
+            <argument type="service" id="sylius.repository.channel"/>
+        </service>
+
+        <service id="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminUserContextInterface"
+                 alias="akki.sylius_channel_segmentation_plugin.context.admin_user_context"/>
 
     </services>
 </container>
