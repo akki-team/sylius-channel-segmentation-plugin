@@ -28,6 +28,13 @@ imports:
   - { resource: "@AkkiSyliusChannelSegmentationPlugin/Resources/config/config.yaml" }
 ```
 
+Importer dans le fichier `config/routes/sylius_admin.yaml` de votre Sylius la configuration suivante :
+
+```yaml
+akki_channel_segmentation_plugin:
+  resource: "@AkkiSyliusChannelSegmentationPlugin/Resources/config/routing.yaml"
+```
+
 Modifier également le provider par défaut pour les shop_user dans le fichier `config/packages/security.yaml` en
 configurant de la manière suivante :
 
