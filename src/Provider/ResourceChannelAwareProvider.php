@@ -42,7 +42,11 @@ final class ResourceChannelAwareProvider implements ResourceChannelAwareProvider
                 continue;
             }
 
-            return $this->provide($value);
+            $resourceProvided = $this->provide($value);
+
+            if (null !== $resourceProvided) {
+                return $resourceProvided;
+            }
         }
 
         return null;
