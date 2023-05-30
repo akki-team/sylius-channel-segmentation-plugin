@@ -112,20 +112,25 @@ Générer et exécuter les migrations
 $ php bin/console doctrine:migrations:diff
 $ php bin/console doctrine:migrations:migrate
 ```
-
 \
 
-A ce stade, le plugin est actif et fonctionnel. Cepedant, si vous consultez le listing produit dans le back-office,
-celui-ci devrait être vide.
-
-Pour remédier à cela, créez un pool de channel avec la commande suivante:
+Créer un pool de canaux et y associer un ou plusieurs canaux : 
 
 ```bash
 $ php bin/console akki:pool:create
 ```
 
-Puis utilisez la commande suivante pour lier le nouveau pool de channel à un compte administrateur :
+Associer le pool de canaux à un administrateur :
 
 ```bash
 $ php bin/console akki:pool:admin
+```
+
+_Il est possible de devenir "Super administrateur" si un compte administrateur a tous les canaux associés à son compte via les pool de canaux. 
+Cela permet d'afficher des informations supplémentaires, comme des ressources qui ont la notion de canaux, mais où celle-ci n'est pas définie._
+
+Associer le pool de canaux aux clients déjà existant pour qu'ils puissent se connecter :
+
+```bash
+$ php bin/console akki:pool:customer
 ```
