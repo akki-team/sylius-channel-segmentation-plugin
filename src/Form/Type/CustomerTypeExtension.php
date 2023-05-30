@@ -15,11 +15,7 @@ final class CustomerTypeExtension extends AbstractTypeExtension
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('channelPool', UniqueChannelPoolType::class, [
-                'constraints' => [
-                    new NotNull(groups: ['sylius'])
-                ]
-            ]);
+            ->add('channelPool', UniqueChannelPoolType::class);
     }
 
     public static function getExtendedTypes(): iterable
