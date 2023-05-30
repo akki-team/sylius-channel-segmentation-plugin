@@ -87,14 +87,14 @@ class Customer extends BaseCustomer implements ChannelPoolAwareInterface
 ```
 
 Ajouter la notion de Channel sur l'entité `App\Entity\Taxonomy\Taxon.php` :
+
 ```php
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelsAwareTrait;
-use Sylius\Component\Channel\Model\ChannelsAwareInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Taxonomy\TaxonChannelsAwareTrait;use Sylius\Component\Channel\Model\ChannelsAwareInterface;
 
 class Taxon extends BaseTaxon implements ChannelsAwareInterface
 {
-    use ChannelsAwareTrait {
-        ChannelsAwareTrait::__construct as protected initializeChannelsCollection;
+    use TaxonChannelsAwareTrait {
+        TaxonChannelsAwareTrait::__construct as protected initializeChannelsCollection;
     }
     
     public function __construct()
@@ -112,9 +112,10 @@ Générer et exécuter les migrations
 $ php bin/console doctrine:migrations:diff
 $ php bin/console doctrine:migrations:migrate
 ```
+
 \
 
-Créer un pool de canaux et y associer un ou plusieurs canaux : 
+Créer un pool de canaux et y associer un ou plusieurs canaux :
 
 ```bash
 $ php bin/console akki:pool:create
@@ -126,11 +127,22 @@ Associer le pool de canaux à un administrateur :
 $ php bin/console akki:pool:admin
 ```
 
-_Il est possible de devenir "Super administrateur" si un compte administrateur a tous les canaux associés à son compte via les pool de canaux. 
-Cela permet d'afficher des informations supplémentaires, comme des ressources qui ont la notion de canaux, mais où celle-ci n'est pas définie._
+_Il est possible de devenir "Super administrateur" si un compte administrateur a tous les canaux associés à son compte
+via les pool de canaux.
+Cela permet d'afficher des informations supplémentaires, comme des ressources qui ont la notion de canaux, mais où
+celle-ci n'est pas définie._
 
 Associer le pool de canaux aux clients déjà existant pour qu'ils puissent se connecter :
 
 ```bash
 $ php bin/console akki:pool:customer
 ```
+
+## Facultatif
+
+Associer des taxons aux canaux d'un pool de canaux :
+
+```bash
+$ php bin/console akki:pool:taxon
+```
+

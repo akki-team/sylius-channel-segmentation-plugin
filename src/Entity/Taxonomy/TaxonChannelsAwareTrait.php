@@ -2,21 +2,21 @@
 declare(strict_types=1);
 
 
-namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel;
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Taxonomy;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Sylius\Component\Channel\Model\ChannelInterface;
 
-trait ChannelsAwareTrait
+trait TaxonChannelsAwareTrait
 {
     /**
      * @ORM\ManyToMany(targetEntity="App\Entity\Channel\Channel")
      * @ORM\JoinTable(
      *     name="akki_taxon_channel",
-     *     joinColumns={@ORM\JoinColumn(name="channel_id", referencedColumnName="id")},
-     *     inverseJoinColumns={@ORM\JoinColumn(name="taxon_id", referencedColumnName="id")}
+     *     joinColumns={@ORM\JoinColumn(name="taxon_id", referencedColumnName="id")},
+     *     inverseJoinColumns={@ORM\JoinColumn(name="channel_id", referencedColumnName="id")}
      *     )
      */
     protected $channels;
