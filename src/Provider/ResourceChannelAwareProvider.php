@@ -31,6 +31,11 @@ final class ResourceChannelAwareProvider implements ResourceChannelAwareProvider
 
         foreach ($reflection->getProperties() as $reflectionProperty) {
             $propertyName = $reflectionProperty->getName();
+
+            if (false === $propertyAccessor->isReadable($resource, $propertyName)) {
+                continue;
+            }
+
             $value = $propertyAccessor->getValue($resource, $propertyName);
 
             if (false === $value instanceof ResourceInterface) {
