@@ -8,10 +8,8 @@ use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPoolInterf
 
 interface AdminChannelPoolContextInterface
 {
-    /**
-     * @return ChannelPoolInterface[]
-     */
-    public function getChannelPools(): array;
 
-    public function hasChannelPools():bool;
+    public function getChannelPool(): ?ChannelPoolInterface;
+
+    public function hasChannelPool(): bool;
 }

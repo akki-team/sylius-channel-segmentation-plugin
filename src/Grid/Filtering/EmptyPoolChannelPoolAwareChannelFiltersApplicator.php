@@ -16,7 +16,7 @@ final class EmptyPoolChannelPoolAwareChannelFiltersApplicator implements Channel
 
     public function apply(DataSourceInterface $dataSource): void
     {
-        if (true === $this->adminChannelPoolContext->hasChannelPools()) {
+        if (true === $this->adminChannelPoolContext->hasChannelPool()) {
             $this->decorated->apply($dataSource);
             return;
         }

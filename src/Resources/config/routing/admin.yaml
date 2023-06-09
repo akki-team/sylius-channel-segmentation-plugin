@@ -7,3 +7,9 @@ akki_sylius_admin_channel_pool:
     grid: akki_sylius_admin_channel_pool
     permission: true
   type: sylius.resource
+
+akki_sylius_admin_switch_channel_pool_context:
+  path: /switch-channel-pool/{code}
+  methods: [ GET ]
+  defaults:
+    _controller: akki.sylius_channel_segmentation_plugin.controller.action.switch_channel_pool_context_action
