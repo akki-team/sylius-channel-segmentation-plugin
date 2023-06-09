@@ -31,7 +31,7 @@ final class ChannelPoolContextTemplateBlockRegistry implements TemplateBlockRegi
                 return true;
             }
 
-            if ($this->adminChannelPoolContext->hasChannelPool()) {
+            if (false === $this->adminChannelPoolContext->hasChannelPool()) {
                 return false;
             }
 
