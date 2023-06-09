@@ -19,15 +19,14 @@ final class ChannelPoolAwareChannelFiltersApplicator implements ChannelFiltersAp
 
     public function apply(DataSourceInterface $dataSource): void
     {
-
         $expr = $dataSource->getExpressionBuilder();
-        $channelPools = array_map(static fn(ChannelPoolInterface $channelPool) => $channelPool->getId(), $this->adminChannelPoolContext->getChannelPools());
+        $channelPool = $this->adminChannelPoolContext->getChannelPool();
 
-        if (true === empty($channelPools)) {
+        if (null === $channelPool) {
             return;
         }
 
-        $dataSource->restrict($expr->in('channelPool.id', $channelPools));
+        $dataSource->restrict($expr->equals('channelPool.id', $channelPool));
     }
 
     public function supports(string $class): bool

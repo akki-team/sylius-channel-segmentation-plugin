@@ -1,5 +1,10 @@
 sylius_ui:
   events:
+    sylius.admin.layout.topbar_left:
+      blocks:
+        channel_pool:
+          template: '@AkkiSyliusChannelSegmentationPlugin/Layout/_channelPoolsWidget.html.twig'
+          priority: 29
     sylius.admin.admin_user.form.first_column:
       blocks:
         channel_pool:

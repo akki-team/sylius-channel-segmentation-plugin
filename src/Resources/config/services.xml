@@ -9,6 +9,7 @@
         <import resource="services/grid.xml"/>
         <import resource="services/providers.xml"/>
         <import resource="services/security.xml"/>
+        <import resource="services/ui.xml"/>
         <import resource="services/validator.xml"/>
     </imports>
 </container>
