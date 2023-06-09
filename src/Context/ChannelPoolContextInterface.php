@@ -9,4 +9,6 @@ use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPoolInterf
 interface ChannelPoolContextInterface
 {
     public function getChannelPool(): ?ChannelPoolInterface;
+
+    public function hasChannelPool(): bool;
 }

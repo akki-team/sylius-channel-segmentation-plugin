@@ -6,6 +6,9 @@
             <argument type="service" id="sylius.context.shopper"/>
         </service>
 
+        <service id="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\ChannelPoolContextInterface"
+                 alias="akki.sylius_channel_segmentation_plugin.context.channel_pool_context"/>
+
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelPoolContext"
                  id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context">
             <argument type="service" id="security.token_storage"/>

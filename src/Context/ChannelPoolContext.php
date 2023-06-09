@@ -26,4 +26,9 @@ final class ChannelPoolContext implements ChannelPoolContextInterface
 
         return $channel->getChannelPool();
     }
+
+    public function hasChannelPool(): bool
+    {
+        return null !== $this->getChannelPool();
+    }
 }

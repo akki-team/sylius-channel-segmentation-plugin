@@ -5,9 +5,17 @@
             <tag name="akki.sylius_channel_segmentation_plugin.validator.loader"/>
         </service>
 
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Validator\AdminChannelPoolContextValidator"
+                 id="akki.sylius_channel_segmentation_plugin.validator.admin_channel_pool_context_validator">
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context"/>
+        </service>
+
+        <service id="Akki\Plugin\SyliusChannelSegmentationPlugin\Validator\AdminChannelPoolContextValidatorInterface"
+                 alias="akki.sylius_channel_segmentation_plugin.validator.admin_channel_pool_context_validator"/>
+
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Validator\ChannelPoolContextValidator"
                  id="akki.sylius_channel_segmentation_plugin.validator.channel_pool_context_validator">
-            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.channel_pool_context"/>
         </service>
 
         <service id="Akki\Plugin\SyliusChannelSegmentationPlugin\Validator\ChannelPoolContextValidatorInterface"
