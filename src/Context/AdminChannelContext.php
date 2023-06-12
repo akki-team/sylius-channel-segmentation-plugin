@@ -16,7 +16,7 @@ final class AdminChannelContext implements AdminChannelContextInterface
 
     public function getChannels(): array
     {
-        return $this->channelPoolContext->getChannelPool()->getChannels()->toArray();
+        return $this->channelPoolContext->getChannelPool() ? $this->channelPoolContext->getChannelPool()->getChannels()->toArray() : [];
     }
 
     public function hasChannels(): bool

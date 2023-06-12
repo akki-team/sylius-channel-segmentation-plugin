@@ -25,6 +25,11 @@ final class AdminChannelPoolContext implements AdminChannelPoolContextInterface
     public function getChannelPool(): ?ChannelPoolInterface
     {
         $request = $this->requestStack->getMainRequest();
+
+        if(!$this->isAdmin($request)) {
+            return null;
+        }
+
         $user = $this->tokenStorage->getToken()->getUser();
 
         if (false === $user instanceof AdminUserInterface) {
@@ -46,5 +51,13 @@ final class AdminChannelPoolContext implements AdminChannelPoolContextInterface
         return null !== $this->getChannelPool();
     }
 
+    private function isAdmin($masterRequest): bool
+    {
+        if (null === $masterRequest) {
+            return false;
+        }
+        $syliusParameters = $masterRequest->get('_sylius', []);
+        return array_key_exists('section', $syliusParameters) && 'admin' === $syliusParameters['section'];
+    }
 
 }
