@@ -13,6 +13,7 @@
             <argument type="service" id=".inner"/>
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_user_context"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_context"/>
         </service>
 
     </services>

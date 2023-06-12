@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Controller;
 
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelContextInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminContextInterface;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminUserContextInterface;
 use Sylius\Bundle\ResourceBundle\Controller\RequestConfiguration;
 use Sylius\Bundle\ResourceBundle\Controller\ResourcesResolverInterface;
@@ -18,6 +19,7 @@ final class ResourcesResolver implements ResourcesResolverInterface
         private readonly ResourcesResolverInterface   $decorated,
         private readonly AdminChannelContextInterface $adminChannelContext,
         private readonly AdminUserContextInterface    $adminUserContext,
+        private readonly AdminContextInterface $adminContext
     )
     {
     }
@@ -25,6 +27,10 @@ final class ResourcesResolver implements ResourcesResolverInterface
     public function getResources(RequestConfiguration $requestConfiguration, RepositoryInterface $repository): array
     {
         $resources = array_filter($this->decorated->getResources($requestConfiguration, $repository), function ($resource) {
+
+            if(!$this->adminContext->isAdmin()){
+                return true;
+            }
 
             if (true === $this->adminUserContext->isSuperAdministrator()) {
                 return true;

@@ -1,6 +1,11 @@
 <container xmlns="http://symfony.com/schema/dic/services">
     <services>
 
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminContext"
+                 id="akki.sylius_channel_segmentation_plugin.context.admin_context">
+            <argument type="service" id="request_stack"/>
+        </service>
+
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\ChannelPoolContext"
                  id="akki.sylius_channel_segmentation_plugin.context.channel_pool_context">
             <argument type="service" id="sylius.context.shopper"/>
@@ -14,6 +19,7 @@
             <argument type="service" id="security.token_storage"/>
             <argument type="service" id="request_stack"/>
             <argument type="service" id="akki.repository.channel_pool"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_context"/>
         </service>
 
         <service id="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelPoolContextInterface"
