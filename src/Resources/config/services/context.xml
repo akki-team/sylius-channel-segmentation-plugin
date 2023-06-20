@@ -1,6 +1,15 @@
 <container xmlns="http://symfony.com/schema/dic/services">
     <services>
 
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\Context"
+                 id="akki.sylius_channel_segmentation_plugin.context.context">
+            <argument type="service" id="security.firewall.map"/>
+            <argument type="service" id="request_stack"/>
+        </service>
+
+        <service id="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\ContextInterface"
+                 alias="akki.sylius_channel_segmentation_plugin.context.context"/>
+
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\ChannelPoolContext"
                  id="akki.sylius_channel_segmentation_plugin.context.channel_pool_context">
             <argument type="service" id="sylius.context.shopper"/>
