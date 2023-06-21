@@ -11,7 +11,7 @@
                  alias="akki.sylius_channel_segmentation_plugin.context.context"/>
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\ChannelPoolContext"
-                 id="akki.sylius_channel_segmentation_plugin.context.channel_pool_context">
+                 id="akki.sylius_channel_segmentation_plugin.context.channel_pool_context" public="true">
             <argument type="service" id="sylius.context.shopper"/>
         </service>
 
@@ -19,7 +19,7 @@
                  alias="akki.sylius_channel_segmentation_plugin.context.channel_pool_context"/>
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelPoolContext"
-                 id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context">
+                 id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context" public="true">
             <argument type="service" id="security.token_storage"/>
             <argument type="service" id="request_stack"/>
             <argument type="service" id="akki.repository.channel_pool"/>
@@ -29,7 +29,7 @@
                  alias="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context"/>
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelContext"
-                 id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context">
+                 id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context" public="true">
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context"/>
         </service>
 
@@ -37,7 +37,7 @@
                  alias="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminUserContext"
-                 id="akki.sylius_channel_segmentation_plugin.context.admin_user_context">
+                 id="akki.sylius_channel_segmentation_plugin.context.admin_user_context" public="true">
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
             <argument type="service" id="sylius.repository.channel"/>
         </service>
