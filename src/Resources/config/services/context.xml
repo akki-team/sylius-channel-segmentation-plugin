@@ -2,7 +2,7 @@
     <services>
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\Context"
-                 id="akki.sylius_channel_segmentation_plugin.context.context">
+                 id="akki.sylius_channel_segmentation_plugin.context.context" public="true">
             <argument type="service" id="security.firewall.map"/>
             <argument type="service" id="request_stack"/>
         </service>
