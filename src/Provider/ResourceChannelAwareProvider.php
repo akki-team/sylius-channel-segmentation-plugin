@@ -42,6 +42,10 @@ final class ResourceChannelAwareProvider implements ResourceChannelAwareProvider
                 continue;
             }
 
+            if (true === $this->isResourceAlreadyInspected($value)) {
+                continue;
+            }
+
             $resourceProvided = $this->provide($value);
 
             if (null !== $resourceProvided) {
