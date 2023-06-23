@@ -3,6 +3,8 @@
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Registry;
 
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelPoolContextInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\ChannelPoolContextInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\ContextInterface;
 use Sylius\Bundle\UiBundle\Registry\TemplateBlock;
 use Sylius\Bundle\UiBundle\Registry\TemplateBlockRegistryInterface;
 
@@ -10,6 +12,8 @@ final class ChannelPoolContextTemplateBlockRegistry implements TemplateBlockRegi
 {
     public function __construct(
         private readonly TemplateBlockRegistryInterface   $decorated,
+        private readonly ContextInterface                 $context,
+        private readonly ChannelPoolContextInterface      $channelPoolContext,
         private readonly AdminChannelPoolContextInterface $adminChannelPoolContext
     )
     {
@@ -31,11 +35,13 @@ final class ChannelPoolContextTemplateBlockRegistry implements TemplateBlockRegi
                 return true;
             }
 
-            if (false === $this->adminChannelPoolContext->hasChannelPool()) {
+            $channelPool = $this->context->isAdmin() ? $this->adminChannelPoolContext->getChannelPool() : $this->channelPoolContext->getChannelPool();
+
+            if (null === $channelPool) {
                 return false;
             }
 
-            return $context['channel_pool'] === $this->adminChannelPoolContext->getChannelPool()->getCode();
+            return $context['channel_pool'] === $channelPool->getCode();
         });
     }
 
