@@ -13,6 +13,7 @@ use Sylius\Bundle\ResourceBundle\Controller\SingleResourceProviderInterface;
 use Sylius\Component\Channel\Model\ChannelAwareInterface;
 use Sylius\Component\Channel\Model\ChannelsAwareInterface;
 use Sylius\Component\Core\Model\AdminUser;
+use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Resource\Repository\RepositoryInterface;
 use Sylius\Component\Resource\ResourceActions;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -37,6 +38,11 @@ final class ChannelPoolAuthorizationChecker implements AuthorizationCheckerInter
         /** @var RepositoryInterface $repository */
         $repository = $this->container->get($configuration->getMetadata()->getServiceId('repository'));
         $resource = $this->singleResourceProvider->get($configuration, $repository);
+
+        //Si la resource est un channel, alors on regarde juste si on peut y accéder.
+        if (true === $resource instanceof ChannelInterface && true === $this->adminChannelContext->hasChannel($resource)) {
+            return true;
+        }
 
         //A partir de la resource, on essaye de trouver à partir de l'entité si on a une entité liée qui est ChannelAware
         //La resource peut être ChannelAware.
