@@ -1,0 +1,92 @@
+# ChangeLog
+
+## [1.4.0] - 23/06/2023
+
+### Added
+
+- Ajout d'un event dispatcher sur les blocks pour pouvoir rajouter des informations dynamiquement via un eventListener.
+
+### Changed
+
+- Ajout automatique du tag "akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_filters_applicator" sur
+  l'interface ChannelFiltersApplicatorInterface
+
+### Fixed
+
+- Correction d'un bug où il n'était plus possible d'accéder à la modification d'un channel alors qu'on était dans le bon
+  context.
+
+## [1.3.1] - 20/06/2023
+
+### Changed
+
+- Tous les Context deviennent publiques.
+
+## [1.3.0] - 20/06/2023
+
+### Changed
+
+- Le service Context devient publique.
+
+### Fixed
+
+- Correction d'un bug où il était possible de consulter des resources même si celle-ci étaient masquées mais en ayant l'
+  url.
+- Correction d'un bug où on ne regardait pas si on a déjà inspecté la ressource.
+
+## [1.2.0] - 09/06/2023
+
+### Added
+
+- Mise en place de service de contexte pour récupérer le contexte en front ou admin
+
+## [1.1.0] - 09/06/2023
+
+### Added
+
+- Ajout d'un validateur pour vérifier que l'on est dans le bon context
+
+## [1.0.1] - 09/06/2023
+
+### Fixed
+
+- Correction d'un bug où tous les blocks sonata ayant un context "channel_pool" étaient masqués.
+
+## [1.0.0] - 09/06/2023
+
+### Added
+
+- Ajout de la possibilité de choisir le contexte de Pool de Channel à utiliser dans le Back-office
+
+### Changed
+
+- Suppression du mode super admin
+
+## [0.3.0] - 30/05/2023
+
+### Added
+
+- Ajout d'un provider pour trouver les resources liées à un Channel
+- Mise en place de la sécurité grâce au provider
+- Ajout d'un nouveau context "channel_pool" dans les blocks sonata pour définir si on l'affiche ou non en fonction du
+  context.
+- Ajout de commandes bash pour permettre la configuration du plugin
+- Ajout d'une commande pour lier les clients aux channels
+- Ajout d'une commande pour lier les taxons aux channels
+- Les entités dans les grids sont désormais masquées si elles ne font pas partie du Pool de Channel de l'administrateur
+- Ajout d'un mode super admin pour voir les entités qui n'auraient pas de channel de configuré.
+
+## [0.2.0] - 15/05/2023
+
+### Added
+
+- Ajout de traits pour gérer les Pools
+
+### Changed
+
+- Passage du UserPool en ChannelPool
+
+### Fixed
+
+- Remise en place de l'inscription avec la notion de ChannelPool
+- Remise en place du menu en BO
