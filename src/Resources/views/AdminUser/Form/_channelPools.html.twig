@@ -1,6 +1,8 @@
-<div class="ui segment">
-    <h4 class="ui dividing header">{{ 'akki.ui.channel_pool.label'|trans }}</h4>
-    <div class="field">
-        {{ form_row(form.channelPools) }}
+{% if form.channelPools is defined %}
+    <div class="ui segment">
+        <h4 class="ui dividing header">{{ 'akki.ui.channel_pool.label'|trans }}</h4>
+        <div class="field">
+            {{ form_row(form.channelPools) }}
+        </div>
     </div>
-</div>
+{% endif %}
