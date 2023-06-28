@@ -22,6 +22,7 @@
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\User\AdminUserTypeExtension"
                  id="akki.sylius_channel_segmentation_plugin.form.type.user.admin_user_type_extension">
+            <argument type="service" id="security.token_storage"/>
             <tag name="form.type_extension" extended_type="Sylius\Bundle\CoreBundle\Form\Type\User\AdminUserType"/>
         </service>
 

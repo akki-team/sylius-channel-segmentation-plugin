@@ -5,7 +5,12 @@ sylius_ui:
         channel_pool:
           template: '@AkkiSyliusChannelSegmentationPlugin/Layout/_channelPoolsWidget.html.twig'
           priority: 29
-    sylius.admin.admin_user.form.first_column:
+    sylius.admin.admin_user.create.form:
+      blocks:
+        channel_pool:
+          template: '@AkkiSyliusChannelSegmentationPlugin/AdminUser/Form/_channelPools.html.twig'
+          priority: -10
+    sylius.admin.admin_user.update.form:
       blocks:
         channel_pool:
           template: '@AkkiSyliusChannelSegmentationPlugin/AdminUser/Form/_channelPools.html.twig'
