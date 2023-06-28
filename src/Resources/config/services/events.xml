@@ -12,5 +12,11 @@
                  method="onLoginSuccess"/>
         </service>
 
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\EventListener\CheckAdminUserHasChannelPoolListener"
+                 id="akki.sylius_channel_segmentation_plugin.event_listener.check_admin_user_has_channel_pool_listener">
+            <tag name="kernel.event_listener" event="Symfony\Component\Security\Http\Event\CheckPassportEvent"
+                 method="onCheckPassport"/>
+        </service>
+
     </services>
 </container>
