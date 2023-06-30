@@ -1,5 +1,13 @@
 # ChangeLog
 
+## [1.4.1] - 30/06/2023
+
+### Fixed
+
+- Correction d'un bug qui empêchait de modifier les pools de channels sur un administrateur depuis l'administration.
+- Correction d'un bug qui faisait perdre les pools de channels d'un administrateur si un autre le modifiait (dans le cas où ils ne partagent pas les mêmes pools).
+
+
 ## [1.4.0] - 23/06/2023
 
 ### Added
