@@ -1,5 +1,11 @@
 # ChangeLog
 
+## [1.4.2] - 03/07/2023
+
+### Fixed
+
+- Correction d'un bug où il n'est plus possible d'accéder au grid front car la vérification du context n'est pas fait.
+
 ## [1.4.1] - 30/06/2023
 
 ### Fixed
