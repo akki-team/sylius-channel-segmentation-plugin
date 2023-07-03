@@ -5,6 +5,7 @@
                  id="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_filters_applicator"
                  decorates="sylius.grid.filters_applicator">
             <argument type="service" id=".inner"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.context"/>
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_user_context"/>
             <argument type="tagged_iterator"
                       tag="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_filters_applicator"/>
