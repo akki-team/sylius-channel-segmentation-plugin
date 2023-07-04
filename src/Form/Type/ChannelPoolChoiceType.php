@@ -32,25 +32,26 @@ final class ChannelPoolChoiceType extends AbstractType
     {
         if ($options['multiple']) {
             $builder->addModelTransformer(new CollectionToArrayTransformer());
-        }
 
-        /** @var ChannelPoolsAwareInterface $user */
-        $user = $this->tokenStorage->getToken()->getUser();
-        /** @var ChannelPoolInterface[] $channelPools */
-        $channelPools = $user->getChannelPools()->toArray();
+            /** @var ChannelPoolsAwareInterface $user */
+            $user = $this->tokenStorage->getToken()->getUser();
+            /** @var ChannelPoolInterface[] $channelPools */
+            $channelPools = $user->getChannelPools()->toArray();
 
-        $builder
-            ->addEventListener(FormEvents::SUBMIT, function (FormEvent $event) use ($channelPools) {
-                /** @var Collection $collection */
-                $collection = $event->getForm()->getData();
+            $builder
+                ->addEventListener(FormEvents::SUBMIT, function (FormEvent $event) use ($channelPools) {
+                    /** @var Collection $collection */
+                    $collection = $event->getForm()->getData();
 
-                //On récupère les channelPools qui ne sont pas connues par l'utilisateur connecté afin d'être sûr qu'ils soient bien pris en compte à la sauvegarde.
-                $immutableChannelPools = array_filter($collection->toArray(), function (ChannelPoolInterface $channelPool) use ($channelPools) {
-                    return false === in_array($channelPool, $channelPools);
+                    //On récupère les channelPools qui ne sont pas connues par l'utilisateur connecté afin d'être sûr qu'ils soient bien pris en compte à la sauvegarde.
+                    $immutableChannelPools = array_filter($collection->toArray(), function (ChannelPoolInterface $channelPool) use ($channelPools) {
+                        return false === in_array($channelPool, $channelPools);
+                    });
+
+                    $event->setData(array_merge($event->getData(), $immutableChannelPools));
                 });
 
-                $event->setData(array_merge($event->getData(), $immutableChannelPools));
-            });
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver): void
