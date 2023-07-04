@@ -1,5 +1,12 @@
 # ChangeLog
 
+## [1.4.3] - 04/07/2023
+
+### Fixed
+
+- Correction d'un bug où il n'était plus possible de modifier un channel car le champ ChannelPool n'est pas multiple.
+
+
 ## [1.4.2] - 03/07/2023
 
 ### Fixed
