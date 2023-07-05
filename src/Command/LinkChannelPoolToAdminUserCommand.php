@@ -17,12 +17,19 @@ final class LinkChannelPoolToAdminUserCommand extends Command
 {
     protected static $defaultName = 'akki:pool:admin';
 
+    private RepositoryInterface    $channelPoolRepository;
+    private RepositoryInterface    $adminUserRepository;
+    private EntityManagerInterface $entityManager;
+
     public function __construct(
-        private readonly RepositoryInterface    $channelPoolRepository,
-        private readonly RepositoryInterface    $adminUserRepository,
-        private readonly EntityManagerInterface $entityManager
+        RepositoryInterface    $channelPoolRepository,
+        RepositoryInterface    $adminUserRepository,
+        EntityManagerInterface $entityManager
     )
     {
+        $this->channelPoolRepository = $channelPoolRepository;
+        $this->adminUserRepository = $adminUserRepository;
+        $this->entityManager = $entityManager;
         parent::__construct();
     }
 

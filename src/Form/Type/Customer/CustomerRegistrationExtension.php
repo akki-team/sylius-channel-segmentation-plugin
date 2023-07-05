@@ -14,9 +14,12 @@ use Symfony\Component\Form\FormEvents;
 
 class CustomerRegistrationExtension extends AbstractTypeExtension
 {
-    public function __construct(private readonly ChannelPoolContextInterface $channelPoolContext)
+    private ChannelPoolContextInterface $channelPoolContext;
+
+    public function __construct(ChannelPoolContextInterface $channelPoolContext)
     {
 
+        $this->channelPoolContext = $channelPoolContext;
     }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void

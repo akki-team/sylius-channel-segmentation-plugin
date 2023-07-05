@@ -9,11 +9,16 @@ use Symfony\Component\HttpFoundation\RequestStack;
 
 class Context implements ContextInterface
 {
+    private FirewallMap  $firewallMap;
+    private RequestStack $requestStack;
+
     public function __construct(
-        private readonly FirewallMap  $firewallMap,
-        private readonly RequestStack $requestStack,
+        FirewallMap  $firewallMap,
+        RequestStack $requestStack
     )
     {
+        $this->firewallMap = $firewallMap;
+        $this->requestStack = $requestStack;
     }
 
     public function isAdmin(): bool

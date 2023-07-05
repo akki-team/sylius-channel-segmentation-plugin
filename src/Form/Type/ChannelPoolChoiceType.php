@@ -20,12 +20,17 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 
 final class ChannelPoolChoiceType extends AbstractType
 {
+    private RepositoryInterface   $channelPoolRepository;
+    private TokenStorageInterface $tokenStorage;
+
     public function __construct(
-        private readonly RepositoryInterface   $channelPoolRepository,
-        private readonly TokenStorageInterface $tokenStorage,
+        RepositoryInterface   $channelPoolRepository,
+        TokenStorageInterface $tokenStorage
     )
     {
 
+        $this->channelPoolRepository = $channelPoolRepository;
+        $this->tokenStorage = $tokenStorage;
     }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void

@@ -17,12 +17,19 @@ final class LinkChannelPoolToTaxonCommand extends Command
 {
     protected static $defaultName = 'akki:pool:taxon';
 
+    private RepositoryInterface    $channelPoolRepository;
+    private RepositoryInterface    $taxonRepository;
+    private EntityManagerInterface $entityManager;
+
     public function __construct(
-        private readonly RepositoryInterface    $channelPoolRepository,
-        private readonly RepositoryInterface    $taxonRepository,
-        private readonly EntityManagerInterface $entityManager
+        RepositoryInterface    $channelPoolRepository,
+        RepositoryInterface    $taxonRepository,
+        EntityManagerInterface $entityManager
     )
     {
+        $this->channelPoolRepository = $channelPoolRepository;
+        $this->taxonRepository = $taxonRepository;
+        $this->entityManager = $entityManager;
         parent::__construct();
     }
 
@@ -66,7 +73,7 @@ final class LinkChannelPoolToTaxonCommand extends Command
         return Command::SUCCESS;
     }
 
-    public function addChannelPoolToChildren(ChannelsAwareInterface|TaxonInterface $taxon, ChannelPoolInterface $channelPool): void
+    public function addChannelPoolToChildren($taxon, ChannelPoolInterface $channelPool): void
     {
         foreach ($channelPool->getChannels() as $channel) {
             $taxon->addChannel($channel);

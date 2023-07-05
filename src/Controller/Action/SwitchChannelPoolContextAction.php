@@ -12,11 +12,16 @@ use Symfony\Component\Routing\RouterInterface;
 
 final class SwitchChannelPoolContextAction
 {
+    private RepositoryInterface $channelPoolRepository;
+    private RouterInterface     $router;
+
     public function __construct(
-        private readonly RepositoryInterface $channelPoolRepository,
-        private readonly RouterInterface     $router,
+        RepositoryInterface $channelPoolRepository,
+        RouterInterface     $router
     )
     {
+        $this->channelPoolRepository = $channelPoolRepository;
+        $this->router = $router;
     }
 
     public function __invoke(Request $request): Response

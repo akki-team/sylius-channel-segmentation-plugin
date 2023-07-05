@@ -7,10 +7,13 @@ use Akki\Plugin\SyliusChannelSegmentationPlugin\Enum\ChannelPoolEnumInterface;
 
 final class AdminChannelPoolContextValidator implements AdminChannelPoolContextValidatorInterface
 {
+    private AdminChannelPoolContextInterface $adminChannelPoolContext;
+
     public function __construct(
-        private readonly AdminChannelPoolContextInterface $adminChannelPoolContext
+        AdminChannelPoolContextInterface $adminChannelPoolContext
     )
     {
+        $this->adminChannelPoolContext = $adminChannelPoolContext;
     }
 
     public function validate(ChannelPoolEnumInterface $enum): bool

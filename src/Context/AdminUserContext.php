@@ -6,11 +6,16 @@ use Sylius\Component\Resource\Repository\RepositoryInterface;
 
 final class AdminUserContext implements AdminUserContextInterface
 {
+    private AdminChannelContextInterface $adminChannelContext;
+    private RepositoryInterface          $channelRepository;
+
     public function __construct(
-        private readonly AdminChannelContextInterface $adminChannelContext,
-        private readonly RepositoryInterface          $channelRepository
+        AdminChannelContextInterface $adminChannelContext,
+        RepositoryInterface          $channelRepository
     )
     {
+        $this->adminChannelContext = $adminChannelContext;
+        $this->channelRepository = $channelRepository;
     }
 
     public function isSuperAdministrator(): bool

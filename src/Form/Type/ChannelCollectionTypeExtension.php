@@ -11,10 +11,13 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 final class ChannelCollectionTypeExtension extends AbstractTypeExtension
 {
+    private AdminChannelContextInterface $adminChannelContext;
+
     public function __construct(
-        private readonly AdminChannelContextInterface $adminChannelContext
+        AdminChannelContextInterface $adminChannelContext
     )
     {
+        $this->adminChannelContext = $adminChannelContext;
     }
 
     public function configureOptions(OptionsResolver $resolver): void

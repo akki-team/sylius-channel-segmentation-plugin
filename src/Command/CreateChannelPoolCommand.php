@@ -20,13 +20,22 @@ final class CreateChannelPoolCommand extends Command
 {
     protected static $defaultName = 'akki:pool:create';
 
+    private FactoryInterface       $channelPoolFactory;
+    private RepositoryInterface    $channelPoolRepository;
+    private RepositoryInterface    $channelRepository;
+    private EntityManagerInterface $entityManager;
+
     public function __construct(
-        private readonly FactoryInterface       $channelPoolFactory,
-        private readonly RepositoryInterface    $channelPoolRepository,
-        private readonly RepositoryInterface    $channelRepository,
-        private readonly EntityManagerInterface $entityManager
+        FactoryInterface       $channelPoolFactory,
+        RepositoryInterface    $channelPoolRepository,
+        RepositoryInterface    $channelRepository,
+        EntityManagerInterface $entityManager
     )
     {
+        $this->channelPoolFactory = $channelPoolFactory;
+        $this->channelPoolRepository = $channelPoolRepository;
+        $this->channelRepository = $channelRepository;
+        $this->entityManager = $entityManager;
         parent::__construct();
     }
 

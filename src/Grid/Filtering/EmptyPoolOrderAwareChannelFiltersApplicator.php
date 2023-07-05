@@ -7,11 +7,16 @@ use Sylius\Component\Grid\Data\DataSourceInterface;
 
 final class EmptyPoolOrderAwareChannelFiltersApplicator implements ChannelFiltersApplicatorInterface
 {
+    private ChannelFiltersApplicatorInterface $decorated;
+    private AdminChannelContextInterface      $adminChannelContext;
+
     public function __construct(
-        private readonly ChannelFiltersApplicatorInterface $decorated,
-        private readonly AdminChannelContextInterface      $adminChannelContext
+        ChannelFiltersApplicatorInterface $decorated,
+        AdminChannelContextInterface      $adminChannelContext
     )
     {
+        $this->decorated = $decorated;
+        $this->adminChannelContext = $adminChannelContext;
     }
 
     public function apply(DataSourceInterface $dataSource): void

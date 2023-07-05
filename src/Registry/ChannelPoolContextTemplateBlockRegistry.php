@@ -10,13 +10,22 @@ use Sylius\Bundle\UiBundle\Registry\TemplateBlockRegistryInterface;
 
 final class ChannelPoolContextTemplateBlockRegistry implements TemplateBlockRegistryInterface
 {
+    private TemplateBlockRegistryInterface   $decorated;
+    private ContextInterface                 $context;
+    private ChannelPoolContextInterface      $channelPoolContext;
+    private AdminChannelPoolContextInterface $adminChannelPoolContext;
+
     public function __construct(
-        private readonly TemplateBlockRegistryInterface   $decorated,
-        private readonly ContextInterface                 $context,
-        private readonly ChannelPoolContextInterface      $channelPoolContext,
-        private readonly AdminChannelPoolContextInterface $adminChannelPoolContext
+        TemplateBlockRegistryInterface   $decorated,
+        ContextInterface                 $context,
+        ChannelPoolContextInterface      $channelPoolContext,
+        AdminChannelPoolContextInterface $adminChannelPoolContext
     )
     {
+        $this->decorated = $decorated;
+        $this->context = $context;
+        $this->channelPoolContext = $channelPoolContext;
+        $this->adminChannelPoolContext = $adminChannelPoolContext;
     }
 
     public function all(): array

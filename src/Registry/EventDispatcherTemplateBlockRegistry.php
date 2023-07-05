@@ -11,11 +11,16 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 final class EventDispatcherTemplateBlockRegistry implements TemplateBlockRegistryInterface
 {
+    private TemplateBlockRegistryInterface $decorated;
+    private EventDispatcherInterface       $dispatcher;
+
     public function __construct(
-        private readonly TemplateBlockRegistryInterface $decorated,
-        private readonly EventDispatcherInterface       $dispatcher
+        TemplateBlockRegistryInterface $decorated,
+        EventDispatcherInterface       $dispatcher
     )
     {
+        $this->decorated = $decorated;
+        $this->dispatcher = $dispatcher;
     }
 
     public function all(): array

@@ -11,10 +11,13 @@ use Sylius\Component\Grid\Data\DataSourceInterface;
 
 final class ChannelPoolAwareChannelFiltersApplicator implements ChannelFiltersApplicatorInterface
 {
+    private AdminChannelPoolContextInterface $adminChannelPoolContext;
+
     public function __construct(
-        private readonly AdminChannelPoolContextInterface $adminChannelPoolContext
+        AdminChannelPoolContextInterface $adminChannelPoolContext
     )
     {
+        $this->adminChannelPoolContext = $adminChannelPoolContext;
     }
 
     public function apply(DataSourceInterface $dataSource): void

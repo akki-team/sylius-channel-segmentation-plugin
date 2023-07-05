@@ -15,14 +15,24 @@ use Sylius\Component\Grid\Parameters;
 
 final class ChannelPoolFiltersApplicator implements FiltersApplicatorInterface
 {
+    private FiltersApplicatorInterface $decorated;
+    private ContextInterface           $context;
+    private AdminUserContextInterface  $adminUserContext;
+    /** @var ChannelFiltersApplicatorInterface[] $filters */
+    private iterable                   $filters;
+
     public function __construct(
-        private readonly FiltersApplicatorInterface $decorated,
-        private readonly ContextInterface           $context,
-        private readonly AdminUserContextInterface  $adminUserContext,
+        FiltersApplicatorInterface $decorated,
+        ContextInterface           $context,
+        AdminUserContextInterface  $adminUserContext,
         /** @var ChannelFiltersApplicatorInterface[] $filters */
-        private readonly iterable                   $filters
+        iterable                   $filters
     )
     {
+        $this->decorated = $decorated;
+        $this->context = $context;
+        $this->adminUserContext = $adminUserContext;
+        $this->filters = $filters;
     }
 
     public function apply(DataSourceInterface $dataSource, Grid $grid, Parameters $parameters): void

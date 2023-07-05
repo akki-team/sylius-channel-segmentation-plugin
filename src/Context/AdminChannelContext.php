@@ -8,10 +8,13 @@ use Sylius\Component\Core\Model\ChannelInterface;
 
 final class AdminChannelContext implements AdminChannelContextInterface
 {
+    private AdminChannelPoolContextInterface $channelPoolContext;
+
     public function __construct(
-        private readonly AdminChannelPoolContextInterface $channelPoolContext
+        AdminChannelPoolContextInterface $channelPoolContext
     )
     {
+        $this->channelPoolContext = $channelPoolContext;
     }
 
     public function getChannels(): array

@@ -14,12 +14,19 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 
 final class AdminChannelPoolContext implements AdminChannelPoolContextInterface
 {
+    private TokenStorageInterface $tokenStorage;
+    private RequestStack        $requestStack;
+    private RepositoryInterface $channelPoolRepository;
+
     public function __construct(
-        private readonly TokenStorageInterface $tokenStorage,
-        private readonly RequestStack        $requestStack,
-        private readonly RepositoryInterface $channelPoolRepository,
+        TokenStorageInterface $tokenStorage,
+        RequestStack        $requestStack,
+        RepositoryInterface $channelPoolRepository
     )
     {
+        $this->tokenStorage = $tokenStorage;
+        $this->requestStack = $requestStack;
+        $this->channelPoolRepository = $channelPoolRepository;
     }
 
     public function getChannelPool(): ?ChannelPoolInterface

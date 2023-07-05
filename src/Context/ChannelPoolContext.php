@@ -10,10 +10,13 @@ use Sylius\Component\Channel\Context\ChannelContextInterface;
 
 final class ChannelPoolContext implements ChannelPoolContextInterface
 {
+    private ChannelContextInterface $channelContext;
+
     public function __construct(
-        private readonly ChannelContextInterface $channelContext
+        ChannelContextInterface $channelContext
     )
     {
+        $this->channelContext = $channelContext;
     }
 
     public function getChannelPool(): ?ChannelPoolInterface

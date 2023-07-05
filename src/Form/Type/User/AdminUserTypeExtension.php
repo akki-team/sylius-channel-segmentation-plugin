@@ -15,10 +15,13 @@ use Symfony\Component\Validator\Constraints\Count;
 
 final class AdminUserTypeExtension extends AbstractTypeExtension
 {
+    private TokenStorageInterface $tokenStorage;
+
     public function __construct(
-        private readonly TokenStorageInterface $tokenStorage
+        TokenStorageInterface $tokenStorage
     )
     {
+        $this->tokenStorage = $tokenStorage;
     }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -36,7 +39,7 @@ final class AdminUserTypeExtension extends AbstractTypeExtension
             ->add('channelPools', ChannelPoolChoiceType::class, [
                 'choices' => $user->getChannelPools(),
                 'constraints' => [
-                    new Count(min: 1, groups: ['sylius'])
+                    new Count(1, ['sylius'])
                 ]
             ]);
     }

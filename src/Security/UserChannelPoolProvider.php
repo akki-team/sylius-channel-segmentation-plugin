@@ -19,7 +19,7 @@ final class UserChannelPoolProvider extends AbstractUserProvider
     public function __construct(
         UserRepositoryInterface     $userRepository,
         CanonicalizerInterface      $canonicalizer,
-        ChannelPoolContextInterface $channelPoolContext,
+        ChannelPoolContextInterface $channelPoolContext
 
     )
     {

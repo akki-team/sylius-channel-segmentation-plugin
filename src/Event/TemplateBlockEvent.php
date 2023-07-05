@@ -7,11 +7,16 @@ namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Event;
 
 final class TemplateBlockEvent
 {
+    private ?string $template;
+    private ?array  $context;
+
     public function __construct(
-        private ?string $template,
-        private ?array  $context,
+        ?string $template,
+        ?array  $context
     )
     {
+        $this->template = $template;
+        $this->context = $context;
     }
 
     public function getTemplate(): ?string

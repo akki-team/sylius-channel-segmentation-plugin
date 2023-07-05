@@ -15,13 +15,19 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 final class LinkChannelPoolToCustomerCommand extends Command
 {
     protected static $defaultName = 'akki:pool:customer';
+    private RepositoryInterface    $channelPoolRepository;
+    private RepositoryInterface    $customerRepository;
+    private EntityManagerInterface $entityManager;
 
     public function __construct(
-        private readonly RepositoryInterface    $channelPoolRepository,
-        private readonly RepositoryInterface    $customerRepository,
-        private readonly EntityManagerInterface $entityManager
+        RepositoryInterface    $channelPoolRepository,
+        RepositoryInterface    $customerRepository,
+        EntityManagerInterface $entityManager
     )
     {
+        $this->channelPoolRepository = $channelPoolRepository;
+        $this->customerRepository = $customerRepository;
+        $this->entityManager = $entityManager;
         parent::__construct();
     }
 

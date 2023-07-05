@@ -20,13 +20,22 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 final class ChannelPoolAuthorizationChecker implements AuthorizationCheckerInterface
 {
+    private ContainerInterface                    $container;
+    private AdminChannelContextInterface          $adminChannelContext;
+    private SingleResourceProviderInterface       $singleResourceProvider;
+    private ResourceChannelAwareProviderInterface $resourceChannelAwareProvider;
+
     public function __construct(
-        private readonly ContainerInterface                    $container,
-        private readonly AdminChannelContextInterface          $adminChannelContext,
-        private readonly SingleResourceProviderInterface       $singleResourceProvider,
-        private readonly ResourceChannelAwareProviderInterface $resourceChannelAwareProvider
+        ContainerInterface                    $container,
+        AdminChannelContextInterface          $adminChannelContext,
+        SingleResourceProviderInterface       $singleResourceProvider,
+        ResourceChannelAwareProviderInterface $resourceChannelAwareProvider
     )
     {
+        $this->container = $container;
+        $this->adminChannelContext = $adminChannelContext;
+        $this->singleResourceProvider = $singleResourceProvider;
+        $this->resourceChannelAwareProvider = $resourceChannelAwareProvider;
     }
 
     public function isGranted(RequestConfiguration $configuration, string $permission): bool

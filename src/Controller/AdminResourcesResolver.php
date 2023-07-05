@@ -15,13 +15,22 @@ use Sylius\Component\Resource\Repository\RepositoryInterface;
 
 final class AdminResourcesResolver implements ResourcesResolverInterface
 {
+    private ResourcesResolverInterface   $decorated;
+    private ContextInterface             $context;
+    private AdminChannelContextInterface $adminChannelContext;
+    private AdminUserContextInterface    $adminUserContext;
+
     public function __construct(
-        private readonly ResourcesResolverInterface   $decorated,
-        private readonly ContextInterface             $context,
-        private readonly AdminChannelContextInterface $adminChannelContext,
-        private readonly AdminUserContextInterface    $adminUserContext,
+        ResourcesResolverInterface   $decorated,
+        ContextInterface             $context,
+        AdminChannelContextInterface $adminChannelContext,
+        AdminUserContextInterface    $adminUserContext
     )
     {
+        $this->decorated = $decorated;
+        $this->context = $context;
+        $this->adminChannelContext = $adminChannelContext;
+        $this->adminUserContext = $adminUserContext;
     }
 
     public function getResources(RequestConfiguration $requestConfiguration, RepositoryInterface $repository): array
