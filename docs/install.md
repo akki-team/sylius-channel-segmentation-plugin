@@ -96,7 +96,8 @@ class Customer extends BaseCustomer implements ChannelPoolAwareInterface
 Ajouter la notion de Channel sur l'entité `App\Entity\Taxonomy\Taxon.php` :
 
 ```php
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Taxonomy\TaxonChannelsAwareTrait;use Sylius\Component\Channel\Model\ChannelsAwareInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Taxonomy\TaxonChannelsAwareTrait;
+use Sylius\Component\Channel\Model\ChannelsAwareInterface;
 
 class Taxon extends BaseTaxon implements ChannelsAwareInterface
 {

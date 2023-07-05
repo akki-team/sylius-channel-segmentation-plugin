@@ -16,6 +16,7 @@ final class EmptyPoolChannelPoolAwareChannelFiltersApplicator implements Channel
     )
     {
         $this->decorated = $decorated;
+        $this->adminChannelPoolContext = $adminChannelPoolContext;
     }
 
     public function apply(DataSourceInterface $dataSource): void

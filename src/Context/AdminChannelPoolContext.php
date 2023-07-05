@@ -31,7 +31,7 @@ final class AdminChannelPoolContext implements AdminChannelPoolContextInterface
 
     public function getChannelPool(): ?ChannelPoolInterface
     {
-        $request = $this->requestStack->getMainRequest();
+        $request = $this->requestStack->getMasterRequest();
 
         $user = $this->tokenStorage->getToken()->getUser();
 

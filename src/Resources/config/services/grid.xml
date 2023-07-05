@@ -4,7 +4,7 @@
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering\ChannelPoolFiltersApplicator"
                  id="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_filters_applicator"
                  decorates="sylius.grid.filters_applicator">
-            <argument type="service" id=".inner"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_filters_applicator.inner"/>
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.context"/>
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_user_context"/>
             <argument type="tagged_iterator"
@@ -22,7 +22,7 @@
                 class="Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering\EmptyPoolChannelAwareChannelFiltersApplicator"
                 id="akki.sylius_channel_segmentation_plugin.grid.filtering.empty_pool_channel_aware_channel_filters_applicator"
                 decorates="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_aware_channel_pool_filters_applicator">
-            <argument type="service" id=".inner"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.grid.filtering.empty_pool_channel_aware_channel_filters_applicator.inner"/>
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
         </service>
 
@@ -37,7 +37,7 @@
                 class="Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering\EmptyPoolChannelsAwareChannelFiltersApplicator"
                 id="akki.sylius_channel_segmentation_plugin.grid.filtering.empty_pool_channels_aware_channel_filters_applicator"
                 decorates="akki.sylius_channel_segmentation_plugin.grid.filtering.channels_aware_channel_pool_filters_applicator">
-            <argument type="service" id=".inner"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.grid.filtering.empty_pool_channels_aware_channel_filters_applicator.inner"/>
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
         </service>
 
@@ -52,7 +52,7 @@
                 class="Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering\EmptyPoolChannelPoolAwareChannelFiltersApplicator"
                 id="akki.sylius_channel_segmentation_plugin.grid.filtering.empty_pool_channel_pool_aware_channel_filters_applicator"
                 decorates="akki.sylius_channel_segmentation_plugin.grid.filtering.channel_pool_aware_channel_filters_applicator">
-            <argument type="service" id=".inner"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.grid.filtering.empty_pool_channel_pool_aware_channel_filters_applicator.inner"/>
             <argument type="service"
                       id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context"/>
         </service>
@@ -75,7 +75,7 @@
                 class="Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering\EmptyPoolOrderAwareChannelFiltersApplicator"
                 id="akki.sylius_channel_segmentation_plugin.grid.filtering.empty_pool_order_aware_channel_filters_applicator"
                 decorates="akki.sylius_channel_segmentation_plugin.grid.filtering.order_aware_channel_pool_filters_applicator">
-            <argument type="service" id=".inner"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.grid.filtering.empty_pool_order_aware_channel_filters_applicator.inner"/>
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
         </service>
 

@@ -4,7 +4,7 @@
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Registry\ChannelPoolContextTemplateBlockRegistry"
                  id="akki.sylius_channel_segmentation_plugin.registry.channel_pool_context_template_block_registry"
                  decorates="Sylius\Bundle\UiBundle\Registry\TemplateBlockRegistryInterface" decoration-priority="1000">
-            <argument type="service" id=".inner"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.registry.channel_pool_context_template_block_registry.inner"/>
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.context"/>
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.channel_pool_context"/>
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context"/>
@@ -13,7 +13,7 @@
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Registry\EventDispatcherTemplateBlockRegistry"
                  id="akki.plugin.sylius_channel_segmentation_plugin.registry.event_dispatcher_template_block_registry"
                  decorates="Sylius\Bundle\UiBundle\Registry\TemplateBlockRegistryInterface" decoration-priority="100">
-            <argument type="service" id=".inner"/>
+            <argument type="service" id="akki.plugin.sylius_channel_segmentation_plugin.registry.event_dispatcher_template_block_registry.inner"/>
             <argument type="service" id="event_dispatcher"/>
         </service>
 

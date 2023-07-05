@@ -6,7 +6,7 @@ parameters:
   akki.form.type.user_pool.validation_groups: "%akki_validation_group%"
 
 security:
-  enable_authenticator_manager: true
+  #enable_authenticator_manager: true
   providers:
     sylius_shop_user_provider:
       id: akki.sylius_channel_segmentation_plugin.security.user_channel_pool_provider
