@@ -10,7 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 trait ChannelPoolTrait
 {
     /**
-     * @ORM\ManyToOne(targetEntity="Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPool")
+     * @ORM\ManyToOne(targetEntity="Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPool", inversedBy="channels")
      * @ORM\JoinColumn(name="channel_pool_id", referencedColumnName="id")
      */
     protected ?ChannelPoolInterface $channelPool = null;
