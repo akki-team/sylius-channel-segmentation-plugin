@@ -57,7 +57,7 @@ final class ChannelChoiceTypeExtension extends AbstractTypeExtension
             ->setDefaults([
                 'choices' => fn(Options $options) => $this->adminChannelContext->getChannels(),
                 'constraints' => [
-                    new Count(null, 1, null, null, null, null, null, null, ['sylius'])
+                    new Count(['min' => 1, 'groups' => ['sylius']])
                 ]
             ]);
     }
