@@ -17,12 +17,4 @@ interface ChannelPoolInterface extends ResourceInterface
     public function getName();
 
     public function setName(string $name): void;
-
-    public function getChannels(): Collection;
-
-    public function addChannel(ChannelInterface $channel): void;
-
-    public function removeChannel(ChannelInterface $channel): void;
-
-    public function hasChannel(ChannelInterface $channel): bool;
 }
