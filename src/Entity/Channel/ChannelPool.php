@@ -8,8 +8,9 @@ use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolAwareInte
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Channel\Model\ChannelInterface;
+use Sylius\Component\Channel\Model\ChannelsAwareInterface;
 
-class ChannelPool implements ChannelPoolInterface
+class ChannelPool implements ChannelPoolInterface, ChannelsAwareInterface
 {
     protected int $id;
 
