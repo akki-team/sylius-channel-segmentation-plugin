@@ -18,5 +18,12 @@
                  method="onCheckPassport"/>
         </service>
 
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\EventListener\TaxonTreeListener"
+                 id="akki.plugin.sylius_channel_segmentation_plugin.event_listener.taxon_tree_listener">
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.context"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
+            <tag name="kernel.event_listener" event="sylius.taxon.index"/>
+        </service>
+
     </services>
 </container>
