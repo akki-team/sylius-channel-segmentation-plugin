@@ -9,22 +9,29 @@ use Doctrine\Common\Collections\Collection;
 use Sylius\Bundle\ChannelBundle\Form\Type\ChannelChoiceType;
 use Sylius\Component\Channel\Model\ChannelInterface;
 use Sylius\Component\Channel\Model\ChannelsAwareInterface;
+use Sylius\Component\Resource\Repository\RepositoryInterface;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\Choice;
+use Symfony\Component\Validator\Constraints\Count;
 
 final class ChannelChoiceTypeExtension extends AbstractTypeExtension
 {
     private AdminChannelContextInterface $adminChannelContext;
 
+    private RepositoryInterface $channelRepository;
+
     public function __construct(
-        AdminChannelContextInterface $adminChannelContext
+        AdminChannelContextInterface $adminChannelContext,
+        RepositoryInterface          $channelRepository
     )
     {
         $this->adminChannelContext = $adminChannelContext;
+        $this->channelRepository = $channelRepository;
     }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -47,7 +54,12 @@ final class ChannelChoiceTypeExtension extends AbstractTypeExtension
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver
-            ->setDefault('choices', fn(Options $options) => $this->adminChannelContext->getChannels());
+            ->setDefaults([
+                'choices' => fn(Options $options) => $this->adminChannelContext->getChannels(),
+                'constraints' => [
+                    new Count(null, 1, null, null, null, null, null, null, ['sylius'])
+                ]
+            ]);
     }
 
     public static function getExtendedTypes(): iterable
