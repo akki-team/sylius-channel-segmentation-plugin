@@ -19,6 +19,11 @@ class Context implements ContextInterface
     public function isAdmin(): bool
     {
         $request = $this->requestStack->getCurrentRequest();
+
+        if (null === $request) {
+            return false;
+        }
+
         $firewallConfig = $this->firewallMap->getFirewallConfig($request);
 
         if (null === $firewallConfig) {
