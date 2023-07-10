@@ -30,6 +30,7 @@
 ### Fixed
 
 - Correction d'un bug où il n'était plus possible de modifier un channel car le champ ChannelPool n'est pas multiple.
+- Suppression d'un event inutile sur la page de gestions d'un canal.
 
 
 ## [1.4.2] - 03/07/2023
