@@ -16,7 +16,8 @@ use Symfony\Component\Validator\Constraints\Count;
 final class AdminUserTypeExtension extends AbstractTypeExtension
 {
     public function __construct(
-        private readonly TokenStorageInterface $tokenStorage
+        private readonly TokenStorageInterface $tokenStorage,
+        private readonly array                 $validationGroups = []
     )
     {
     }
@@ -36,7 +37,7 @@ final class AdminUserTypeExtension extends AbstractTypeExtension
             ->add('channelPools', ChannelPoolChoiceType::class, [
                 'choices' => $user->getChannelPools(),
                 'constraints' => [
-                    new Count(min: 1, groups: ['sylius'])
+                    new Count(min: 1, groups: $this->validationGroups)
                 ]
             ]);
     }

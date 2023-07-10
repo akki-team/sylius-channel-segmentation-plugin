@@ -23,7 +23,7 @@ final class ChannelChoiceTypeExtension extends AbstractTypeExtension
 {
     public function __construct(
         private readonly AdminChannelContextInterface $adminChannelContext,
-        private readonly RepositoryInterface          $channelRepository
+        private readonly array                        $validationGroups = []
     )
     {
     }
@@ -51,7 +51,7 @@ final class ChannelChoiceTypeExtension extends AbstractTypeExtension
             ->setDefaults([
                 'choices' => fn(Options $options) => $this->adminChannelContext->getChannels(),
                 'constraints' => [
-                    new Count(min: 1, groups: ['sylius'])
+                    new Count(min: 1, groups: $this->validationGroups)
                 ]
             ]);
     }

@@ -26,6 +26,7 @@
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\User\AdminUserTypeExtension"
                  id="akki.sylius_channel_segmentation_plugin.form.type.user.admin_user_type_extension">
             <argument type="service" id="security.token_storage"/>
+            <argument>%sylius.form.type.admin_user.validation_groups%</argument>
             <tag name="form.type_extension" extended_type="Sylius\Bundle\CoreBundle\Form\Type\User\AdminUserType"/>
         </service>
 
@@ -38,7 +39,7 @@
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\ChannelChoiceTypeExtension"
                  id="akki.sylius_channel_segmentation_plugin.form.type.channel_choice_type_extension">
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_context"/>
-            <argument type="service" id="sylius.repository.channel"/>
+            <argument>%sylius.form.type.channel.validation_groups%</argument>
             <tag name="form.type_extension" extended_type="Sylius\Bundle\ChannelBundle\Form\Type\ChannelChoiceType"/>
         </service>
 
