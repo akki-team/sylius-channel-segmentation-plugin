@@ -3,7 +3,6 @@ imports:
 
 parameters:
   akki_validation_group: [sylius, akki]
-  akki.form.type.user_pool.validation_groups: "%akki_validation_group%"
 
 security:
   #enable_authenticator_manager: true
