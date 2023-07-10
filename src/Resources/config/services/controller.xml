@@ -16,5 +16,12 @@
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_user_context"/>
         </service>
 
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Controller\ImpersonateUserController"
+        id="akki.sylius_channel_segmentation_plugin.controller.impersonate_user_controller"
+        decorates="sylius.controller.impersonate_user">
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.controller.impersonate_user_controller.inner"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context" />
+        </service>
+
     </services>
 </container>

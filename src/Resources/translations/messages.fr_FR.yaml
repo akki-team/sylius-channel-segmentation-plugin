@@ -2,6 +2,9 @@ sylius:
     form:
         channel:
             user_pool: Pool d'utilisateurs
+    customer:
+        impersonate:
+            failed_domain: "Impossible de se connecter en tant que cet utilisateur. Vous êtes dans le contexte \"%context%\" en étant connecté sur le nom de domaine \"%domain%\""
 
 akki:
     channel_pool:
