@@ -21,7 +21,7 @@ final class AdminUserTypeExtension extends AbstractTypeExtension
 
     public function __construct(
         TokenStorageInterface $tokenStorage,
-        array               $validationGroups = []
+        array                 $validationGroups = []
     )
     {
         $this->tokenStorage = $tokenStorage;
@@ -43,7 +43,7 @@ final class AdminUserTypeExtension extends AbstractTypeExtension
             ->add('channelPools', ChannelPoolChoiceType::class, [
                 'choices' => $user->getChannelPools(),
                 'constraints' => [
-                    new Count(1, $this->validationGroups)
+                    new Count(['min' => 1, 'groups' => $this->validationGroups])
                 ]
             ]);
     }
