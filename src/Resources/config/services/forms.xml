@@ -3,8 +3,10 @@
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\ChannelPoolType"
                  id="akki.sylius_channel_segmentation_plugin.form.channel_pool_type">
+            <argument type="service" id="sylius.repository.channel"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context"/>
             <argument>%akki.model.channel_pool.class%</argument>
-            <argument>%akki.form.type.user_pool.validation_groups%</argument>
+            <argument>%akki_validation_group%</argument>
             <tag name="form.type" alias="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\ChannelPoolType"/>
         </service>
 
@@ -25,11 +27,6 @@
                  id="akki.sylius_channel_segmentation_plugin.form.type.user.admin_user_type_extension">
             <argument type="service" id="security.token_storage"/>
             <tag name="form.type_extension" extended_type="Sylius\Bundle\CoreBundle\Form\Type\User\AdminUserType"/>
-        </service>
-
-        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\ChannelTypeExtension"
-                 id="akki.sylius_channel_segmentation_plugin.form.type.channel_type_extension">
-            <tag name="form.type_extension" extended_type="Sylius\Bundle\ChannelBundle\Form\Type\ChannelType"/>
         </service>
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\ChannelCollectionTypeExtension"
