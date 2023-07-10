@@ -8,30 +8,27 @@ use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelContextInter
 use Doctrine\Common\Collections\Collection;
 use Sylius\Bundle\ChannelBundle\Form\Type\ChannelChoiceType;
 use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Channel\Model\ChannelsAwareInterface;
-use Sylius\Component\Resource\Repository\RepositoryInterface;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\Choice;
 use Symfony\Component\Validator\Constraints\Count;
 
 final class ChannelChoiceTypeExtension extends AbstractTypeExtension
 {
     private AdminChannelContextInterface $adminChannelContext;
 
-    private RepositoryInterface $channelRepository;
+    private array $validationGroups;
 
     public function __construct(
         AdminChannelContextInterface $adminChannelContext,
-        RepositoryInterface          $channelRepository
+        array                        $validationGroups = []
     )
     {
         $this->adminChannelContext = $adminChannelContext;
-        $this->channelRepository = $channelRepository;
+        $this->validationGroups = $validationGroups;
     }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -57,7 +54,7 @@ final class ChannelChoiceTypeExtension extends AbstractTypeExtension
             ->setDefaults([
                 'choices' => fn(Options $options) => $this->adminChannelContext->getChannels(),
                 'constraints' => [
-                    new Count(['min' => 1, 'groups' => ['sylius']])
+                    new Count(['min' => 1, 'groups' => $this->validationGroups])
                 ]
             ]);
     }
