@@ -2,7 +2,8 @@
     <services>
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Security\UserChannelPoolProvider"
-                 id="akki.sylius_channel_segmentation_plugin.security.user_channel_pool_provider">
+                 id="akki.sylius_channel_segmentation_plugin.security.user_channel_pool_provider"
+        decorates="sylius.shop_user_provider.email_or_name_based">
             <argument type="service" id="sylius.repository.shop_user"/>
             <argument type="service" id="sylius.canonicalizer"/>
             <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.channel_pool_context"/>
