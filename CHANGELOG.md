@@ -1,5 +1,30 @@
 # ChangeLog
 
+## [1.5.2] - 10/07/2023
+
+### Changed
+
+- Utilisation des validation_groups de Sylius
+
+### Fixed
+
+- Correction d'un bug où on pouvait perdre la liaison avec le ChannelPool en modifiant un Channel.
+
+## [1.5.1] - 07/07/2023
+
+### Fixed
+
+- Correction d'un bug où le ChannelPool ne portait pas le ChannelsAwareInterface et permettait donc de modifier par exemple les comptes clients.
+- Correction d'un bug qui déclenche une exception si le context est utilisé dans une commande car l'objet request est null.
+- Correction d'une mauvaise liaison d'entité.
+
+## [1.5.0] - 07/07/2023
+
+### Added
+
+- Mise en place d'un EventListener pour retirer les taxons dans l'arbre de taxons qui ne font pas parti du ChannelPool choisi.
+- Ajout d'une contrainte sur le ChannelChoiceType pour forcer à sélectionner au moins un Channel.
+
 ## [1.4.3] - 04/07/2023
 
 ### Fixed
@@ -25,7 +50,7 @@
 
 ### Added
 
-- Ajout d'un event dispatcher sur les blocks pour pouvoir rajouter des informations dynamiquement via un eventListener.
+- Ajout d'un event dispatcher sur les blocks pour pouvoir rajouter des informations dynamiquement via un EventListener.
 
 ### Changed
 
