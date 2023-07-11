@@ -1,9 +1,22 @@
 <container xmlns="http://symfony.com/schema/dic/services">
     <services>
-        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Provider\ResourceChannelAwareProvider" id="akki.sylius_channel_segmentation_plugin.provider.resource_channel_aware_provider">
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Provider\ResourceChannelAwareProvider"
+                 id="akki.sylius_channel_segmentation_plugin.provider.resource_channel_aware_provider">
         </service>
 
         <service id="Akki\Plugin\SyliusChannelSegmentationPlugin\Provider\ResourceChannelAwareProviderInterface"
-                 alias="akki.sylius_channel_segmentation_plugin.provider.resource_channel_aware_provider" />
+                 alias="akki.sylius_channel_segmentation_plugin.provider.resource_channel_aware_provider"/>
+
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Provider\ShopUserProvider"
+                 id="akki.sylius_channel_segmentation_plugin.provider.shop_user_provider" public="true">
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.channel_pool_context"/>
+            <argument type="service" id="sylius.repository.customer"/>
+        </service>
+
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Provider\AdminUserProvider"
+                 id="akki.sylius_channel_segmentation_plugin.provider.admin_user_provider" public="true">
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context"/>
+            <argument type="service" id="sylius.repository.admin_user"/>
+        </service>
     </services>
 </container>

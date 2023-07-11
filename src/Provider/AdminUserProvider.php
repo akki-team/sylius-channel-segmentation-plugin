@@ -1,0 +1,38 @@
+<?php
+declare(strict_types=1);
+
+
+namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Provider;
+
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelPoolContextInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPoolInterface;
+use Sylius\Component\Resource\Repository\RepositoryInterface;
+use Sylius\Component\User\Model\UserInterface;
+
+final class AdminUserProvider implements UserProviderInterface
+{
+    private AdminChannelPoolContextInterface $adminChannelPoolContext;
+
+    private RepositoryInterface $adminUserRepository;
+
+    public function __construct(
+        AdminChannelPoolContextInterface $adminChannelPoolContext,
+        RepositoryInterface              $adminUserRepository
+    )
+    {
+        $this->adminChannelPoolContext = $adminChannelPoolContext;
+        $this->adminUserRepository = $adminUserRepository;
+    }
+
+    public function findOneByEmail(string $email): ?UserInterface
+    {
+        return $this->findOneByEmailChannelPool($this->adminChannelPoolContext->getChannelPool(), $email);
+    }
+
+    public function findOneByEmailChannelPool(ChannelPoolInterface $channelPool, string $email)
+    {
+        return $this->adminUserRepository->findOneBy(['emailCanonical' => $email, 'channelPool' => $channelPool]);
+    }
+
+
+}
