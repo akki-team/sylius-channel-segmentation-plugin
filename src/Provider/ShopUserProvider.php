@@ -30,7 +30,7 @@ final class ShopUserProvider implements UserProviderInterface
         return $this->findOneByEmailChannelPool($this->channelPoolContext->getChannelPool(), $email);
     }
 
-    public function findOneByEmailChannelPool(ChannelPoolInterface $channelPool, string $email)
+    public function findOneByEmailChannelPool(ChannelPoolInterface $channelPool, string $email): ?UserInterface
     {
         $customer = $this->customerRepository->findOneBy(['emailCanonical' => $email, 'channelPool' => $channelPool]);
 

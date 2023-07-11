@@ -11,5 +11,5 @@ interface UserProviderInterface
 {
     public function findOneByEmail(string $email): ?UserInterface;
 
-    public function findOneByEmailChannelPool(ChannelPoolInterface $channelPool, string $email);
+    public function findOneByEmailChannelPool(ChannelPoolInterface $channelPool, string $email):?UserInterface;
 }
