@@ -1,5 +1,12 @@
 # ChangeLog
 
+## [1.5.3] - 13/07/2023
+
+### Fixed
+
+- Correction d'un bug lorsque l'on souhaite récupérer le ChannelPool dans un context admin mais que l'utilisateur n'est pas connecté.
+
+
 ## [1.5.2] - 10/07/2023
 
 ### Changed
