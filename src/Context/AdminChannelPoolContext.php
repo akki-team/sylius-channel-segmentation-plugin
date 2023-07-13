@@ -16,8 +16,8 @@ final class AdminChannelPoolContext implements AdminChannelPoolContextInterface
 {
     public function __construct(
         private readonly TokenStorageInterface $tokenStorage,
-        private readonly RequestStack        $requestStack,
-        private readonly RepositoryInterface $channelPoolRepository,
+        private readonly RequestStack          $requestStack,
+        private readonly RepositoryInterface   $channelPoolRepository,
     )
     {
     }
@@ -26,7 +26,13 @@ final class AdminChannelPoolContext implements AdminChannelPoolContextInterface
     {
         $request = $this->requestStack->getMainRequest();
 
-        $user = $this->tokenStorage->getToken()->getUser();
+        $token = $this->tokenStorage->getToken();
+
+        if (null === $token) {
+            return null;
+        }
+
+        $user = $token->getUser();
 
         if (false === $user instanceof AdminUserInterface) {
             throw new \Exception("User is not an Admin user");
