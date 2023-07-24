@@ -1,5 +1,13 @@
 # ChangeLog
 
+## [1.6.0] - 13/07/2023
+
+### Added
+
+- [SEG-6] Ajout du SettableChannelContext pour pouvoir modifier manuellement le channel d'exécution.
+
+
+
 ## [1.5.3] - 13/07/2023
 
 ### Fixed
