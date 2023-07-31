@@ -1,0 +1,17 @@
+<container xmlns="http://symfony.com/schema/dic/services">
+    <services>
+
+        <service
+                class="Akki\Plugin\SyliusChannelSegmentationPlugin\EventListener\Doctrine\SlugAwareLoadClassMetadataListener"
+                id="akki.sylius_channel_segmentation_plugin.event_listener.doctrine.slug_aware_load_class_metadata_listener">
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.validator.slug_metadata_validator"/>
+            <tag name="doctrine.event_listener" event="loadClassMetadata"/>
+        </service>
+
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Validator\SlugAwareMetadataLoader"
+                 id="akki.sylius_channel_segmentation_plugin.validator.slug_aware_metadata_loader">
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.validator.slug_metadata_validator"/>
+            <tag name="akki.sylius_channel_segmentation_plugin.validator.loader"/>
+        </service>
+    </services>
+</container>

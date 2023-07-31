@@ -9,14 +9,8 @@ use Webmozart\Assert\Assert;
 
 class CustomerLoadClassMetadataListener
 {
-    /**
-     * @var string $customerClass
-     */
-    private $customerClass;
-
-    public function __construct(string $customerClass)
+    public function __construct(private readonly string $customerClass)
     {
-        $this->customerClass = $customerClass;
     }
 
     public function loadClassMetadata(LoadClassMetadataEventArgs $eventArgs): void
