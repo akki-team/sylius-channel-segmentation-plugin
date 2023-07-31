@@ -12,7 +12,8 @@
         "sylius/sylius": "^1.11"
     },
     "require-dev": {
-        "bitbag/cms-plugin": "^4.0"
+        "bitbag/cms-plugin": "^4.0",
+        "bitbag/elasticsearch-plugin": "^3.2"
     },
     "config": {
         "sort-packages": true,

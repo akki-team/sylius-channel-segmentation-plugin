@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\DependencyInjection;
 
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\TaxonContext;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering\ChannelFiltersApplicatorInterface;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Validator\SlugMetadataValidator;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Validator\SlugMetadataValidatorInterface;
@@ -13,6 +14,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Loader\XmlFileLoader;
+use Symfony\Component\DependencyInjection\Reference;
 
 final class AkkiSyliusChannelSegmentationExtension extends Extension
 {
@@ -68,6 +70,19 @@ final class AkkiSyliusChannelSegmentationExtension extends Extension
 
         $container->setAlias(SlugMetadataValidatorInterface::class, 'akki.sylius_channel_segmentation_plugin.validator.slug_metadata_validator');
 
+        $bundles = $container->getParameter('kernel.bundles');
 
+        if (true === array_key_exists('BitBagSyliusElasticsearchPlugin', $bundles)) {
+            $definition = new Definition(TaxonContext::class, [
+                    new Reference('request_stack'),
+                    new Reference('sylius.repository.taxon'),
+                    new Reference('sylius.context.locale'),
+                    new Reference('akki.sylius_channel_segmentation_plugin.context.channel_pool_context'),
+                ]
+            );
+
+            $definition->setDecoratedService('bitbag.sylius_elasticsearch_plugin.context.taxon');
+            $container->setDefinition('akki.sylius_channel_segmentation_plugin.context.taxon_context', $definition);
+        }
     }
 }
