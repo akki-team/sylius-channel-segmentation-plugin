@@ -8,6 +8,7 @@
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\EventListener\AssignChannelPoolListener"
                  id="akki.sylius_channel_segmentation_plugin.event_listener.assign_channel_pool_listener">
+            <argument type="service" id="sylius.context.channel"/>
             <tag name="kernel.event_listener" event="Symfony\Component\Security\Http\Event\LoginSuccessEvent"
                  method="onLoginSuccess"/>
         </service>
