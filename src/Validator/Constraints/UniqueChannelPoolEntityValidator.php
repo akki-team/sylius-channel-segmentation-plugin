@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Validator\Constraints;
 
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\ChannelPoolContextInterface;
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelPoolContextInterface;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPoolInterface;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Provider\ResourceChannelAwareProvider;
 use Doctrine\Persistence\ManagerRegistry;
@@ -22,9 +22,9 @@ use Symfony\Component\Validator\Exception\UnexpectedValueException;
 class UniqueChannelPoolEntityValidator extends ConstraintValidator
 {
     public function __construct(
-        private readonly ManagerRegistry              $registry,
-        private readonly ResourceChannelAwareProvider $resourceChannelAwareProvider,
-        private readonly ChannelPoolContextInterface  $channelPoolContext,
+        private readonly ManagerRegistry                  $registry,
+        private readonly ResourceChannelAwareProvider     $resourceChannelAwareProvider,
+        private readonly AdminChannelPoolContextInterface $adminChannelPoolContext,
     )
     {
 
@@ -199,13 +199,15 @@ class UniqueChannelPoolEntityValidator extends ConstraintValidator
             }
 
             if ($resource instanceof ChannelsAwareInterface) {
+
                 if (false === $resource->getChannels()->isEmpty()) {
                     $channelPools[] = $resource->getChannels()->first()->getChannelPool();
                 }
             }
+
         }
 
-        $channelPools = array_filter($channelPools, fn(ChannelPoolInterface $channelPool) => $channelPool === $this->channelPoolContext->getChannelPool());
+        $channelPools = array_filter($channelPools, fn(ChannelPoolInterface $channelPool) => $channelPool === $this->adminChannelPoolContext->getChannelPool());
 
         //Si on a un seul channelPool dans le tableau, on a pas de doublon, on peut stopper la contrainte.
         if (1 === count($channelPools)) {
