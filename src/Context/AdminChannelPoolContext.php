@@ -5,51 +5,25 @@ declare(strict_types=1);
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Context;
 
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPoolInterface;
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolsAwareInterface;
-use Sylius\Component\Core\Model\AdminUserInterface;
-use Sylius\Component\Resource\Repository\RepositoryInterface;
-use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
-
+/**
+ * @deprecated Use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\ChannelPoolContext instead
+ */
 final class AdminChannelPoolContext implements AdminChannelPoolContextInterface
 {
     public function __construct(
-        private readonly TokenStorageInterface $tokenStorage,
-        private readonly RequestStack          $requestStack,
-        private readonly RepositoryInterface   $channelPoolRepository,
+        private readonly ChannelPoolContextInterface $channelPoolContext
     )
     {
     }
 
     public function getChannelPool(): ?ChannelPoolInterface
     {
-        $request = $this->requestStack->getMainRequest();
-
-        $token = $this->tokenStorage->getToken();
-
-        if (null === $token) {
-            return null;
-        }
-
-        $user = $token->getUser();
-
-        if (false === $user instanceof AdminUserInterface) {
-            throw new \Exception("User is not an Admin user");
-        }
-
-        if (false === $user instanceof ChannelPoolsAwareInterface) {
-            return null;
-        }
-
-        $session = $request->getSession();
-        $channelPoolCode = $session->get('channel_pool');
-
-        return $this->channelPoolRepository->findOneBy(['code' => $channelPoolCode]);
+        return $this->channelPoolContext->getChannelPool();
     }
 
     public function hasChannelPool(): bool
     {
-        return null !== $this->getChannelPool();
+        return $this->channelPoolContext->hasChannelPool();
     }
 }
