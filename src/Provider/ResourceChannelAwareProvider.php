@@ -23,6 +23,7 @@ final class ResourceChannelAwareProvider implements ResourceChannelAwareProvider
         $this->addInspectedResource($resource);
 
         if (true === $resource instanceof ChannelsAwareInterface || true === $resource instanceof ChannelAwareInterface) {
+            $this->stopInspection();
             return $resource;
         }
 
@@ -49,9 +50,12 @@ final class ResourceChannelAwareProvider implements ResourceChannelAwareProvider
             $resourceProvided = $this->provide($value);
 
             if (null !== $resourceProvided) {
+                $this->stopInspection();
                 return $resourceProvided;
             }
         }
+
+        $this->inspected = [];
 
         return null;
     }
@@ -61,6 +65,11 @@ final class ResourceChannelAwareProvider implements ResourceChannelAwareProvider
         if (false === $this->isResourceAlreadyInspected($resource)) {
             $this->inspected[] = get_class($resource);
         }
+    }
+
+    private function stopInspection(): void
+    {
+        $this->inspected = [];
     }
 
     private function isResourceAlreadyInspected(ResourceInterface $resource): bool

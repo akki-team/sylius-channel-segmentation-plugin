@@ -18,7 +18,8 @@ final class AddCustomerClassMetadataLoaderPass implements CompilerPassInterface
 
         $container
             ->getDefinition('validator.builder')
-            ->addMethodCall('addLoader', [new Reference('akki.sylius_channel_segmentation_plugin.validator.customer_class_metadata_loader')]);
+            ->addMethodCall('addLoader', [new Reference('akki.sylius_channel_segmentation_plugin.validator.customer_class_metadata_loader')])
+            ->addMethodCall('addLoader', [new Reference('akki.sylius_channel_segmentation_plugin.validator.slug_aware_metadata_loader')]);
     }
 
 }

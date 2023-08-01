@@ -21,5 +21,14 @@
         <service id="Akki\Plugin\SyliusChannelSegmentationPlugin\Validator\ChannelPoolContextValidatorInterface"
                  alias="akki.sylius_channel_segmentation_plugin.validator.channel_pool_context_validator"/>
 
+        <service
+                class="Akki\Plugin\SyliusChannelSegmentationPlugin\Validator\Constraints\UniqueChannelPoolEntityValidator"
+                id="akki.sylius_channel_segmentation_plugin.validator.constraints.unique_channel_pool_entity_validator">
+            <argument type="service" id="doctrine" />
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.provider.resource_channel_aware_provider" />
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context"/>
+            <tag name="validator.constraint_validator"/>
+        </service>
+
     </services>
 </container>
