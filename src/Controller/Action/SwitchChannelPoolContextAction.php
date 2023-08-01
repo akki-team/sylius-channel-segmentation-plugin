@@ -2,41 +2,42 @@
 
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Controller\Action;
 
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPoolInterface;
+use Doctrine\ORM\EntityManagerInterface;
 use Sylius\Component\Resource\Repository\RepositoryInterface;
-use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Twig\Environment;
 
 
-final class SwitchChannelPoolContextAction
+class SwitchChannelPoolContextAction
 {
     public function __construct(
-        private readonly RepositoryInterface $channelPoolRepository,
-        private readonly RouterInterface     $router,
+        private readonly TokenStorageInterface $tokenStorage,
+        private readonly Environment           $twig,
+        private readonly RepositoryInterface   $channelPoolRepository
     )
     {
     }
 
-    public function __invoke(Request $request): Response
+    public function displayAction(Request $request): Response
     {
-        $code = $request->get('code');
+        $user = $this->tokenStorage->getToken()?->getUser();
 
-        if (null === $code) {
-            throw new \Exception("Bad channelPool code.");
+        if (null === $user) {
+            return new Response();
         }
 
-        /** @var ChannelPoolInterface $channelPool */
-        $channelPool = $this->channelPoolRepository->findOneBy(['code' => $code]);
+        $channelPools = [];
 
-        if (null === $channelPool) {
-            throw new \Exception("Bad channelPool code.");
+        foreach ($user->getChannelPools() as $channelPool) {
+            $channelPools[] = $this->channelPoolRepository->find($channelPool->getId());
         }
 
-        $session = $request->getSession();
-        $session->set('channel_pool', $channelPool->getCode());
+        $html = $this->twig->render('@AkkiSyliusChannelSegmentationPlugin/Layout/_channelPoolsList.html.twig', [
+            'channelPools' => $channelPools
+        ]);
 
-        return new RedirectResponse($this->router->generate('sylius_admin_dashboard'));
+        return new Response($html);
     }
 }
