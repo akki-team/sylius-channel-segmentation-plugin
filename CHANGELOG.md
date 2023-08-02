@@ -1,5 +1,17 @@
 # ChangeLog
 
+## [1.7.0] - 02/08/2023
+
+### Added
+
+- Le slug peut désormais être segmenté en BDD et au niveau des formulaires.
+- Le plugin est désormais capable de détecter le plugin bitbag/elasticsearch-plugin pour gérer la recherche du slug des taxons
+- Amélioration du changement de context BO. On est maintenant redirigé sur le bon nom de domaine pour simplifier la gestion du context mais également la fonctionnalité d'impersonification
+
+### Fixed
+
+- Correction d'un bug où la recherche de dépendance ne fonctionnait plus si on en lançait plusieurs à la suite.
+
 ## [1.6.0] - 13/07/2023
 
 ### Added
