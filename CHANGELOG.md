@@ -1,5 +1,12 @@
 # ChangeLog
 
+## [1.7.1] - 03/08/2023
+
+### Fixed
+
+- Correction d'un bug où on souhaitait charger le slugAwareMetadataLoader alors que la segmentation des slugs n'est pas activé.
+
+
 ## [1.7.0] - 02/08/2023
 
 ### Added
