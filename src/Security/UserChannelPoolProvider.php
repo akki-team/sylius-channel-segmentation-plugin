@@ -46,8 +46,6 @@ final class UserChannelPoolProvider extends AbstractUserProvider
             }
         }
 
-        Assert::notNull($user);
-
         return $user;
     }
 
