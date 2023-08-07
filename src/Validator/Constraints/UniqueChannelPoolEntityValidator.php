@@ -181,7 +181,10 @@ class UniqueChannelPoolEntityValidator extends ConstraintValidator
         $channelPools = [];
 
         $resources = $result;
-        array_unshift($resources, $entity);
+
+        if (false === in_array($entity, $resources)) {
+            array_unshift($resources, $entity);
+        }
 
         foreach ($resources as $resource) {
 
