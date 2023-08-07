@@ -1,5 +1,18 @@
 # ChangeLog
 
+## [1.7.3] - 07/08/2023
+
+### Fixed
+
+- Correction d'un bug où le validator ne fonctionnait pas correctement lors de la modification d'une entité.
+
+
+## [1.7.2] - 03/08/2023
+
+### Fixed
+
+- Suppression d'un assert inutile qui lance une exception quand on ne trouve pas de compte client à la connexion.
+
 ## [1.7.1] - 03/08/2023
 
 ### Fixed
