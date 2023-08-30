@@ -1,0 +1,19 @@
+{% set currentChannelPool = sylius.channel.channelPool %}
+{% if channelPools is not empty and channelPools|length > 1 %}
+    <div class="ui simple dropdown item">
+        <span>{{ currentChannelPool.name }}</span>
+        <i class="dropdown icon"></i>
+        <div class="menu">
+            {% for channelPool in channelPools %}
+                {% if channelPool.code != currentChannelPool.code and not channelPool.channels.empty %}
+                    <a href="https://{{ channelPool.channels.first.hostname }}{{ path('sylius_admin_dashboard') }}"
+                       class="item">
+                        <div class="channel">
+                            <span class="channel__item">{{ channelPool.name|default(channelPool.code) }}</span>
+                        </div>
+                    </a>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}

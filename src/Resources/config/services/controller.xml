@@ -2,9 +2,12 @@
     <services>
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Controller\Action\SwitchChannelPoolContextAction"
-                 id="akki.sylius_channel_segmentation_plugin.controller.action.switch_channel_pool_context_action" public="true">
+                 id="akki.plugin.sylius_channel_segmentation_plugin.controller.action.switch_channel_pool_context_action"
+                 public="true">
+            <argument type="service" id="security.token_storage"/>
+            <argument type="service" id="twig"/>
             <argument type="service" id="akki.repository.channel_pool"/>
-            <argument type="service" id="router.default"/>
+            <tag name="controller.service_arguments"/>
         </service>
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Controller\AdminResourcesResolver"

@@ -1,56 +1,26 @@
 <?php
 declare(strict_types=1);
 
-
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Context;
 
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPoolInterface;
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolsAwareInterface;
-use Sylius\Component\Core\Model\AdminUserInterface;
-use Sylius\Component\Resource\Repository\RepositoryInterface;
-use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
-
 
 final class AdminChannelPoolContext implements AdminChannelPoolContextInterface
 {
-    private TokenStorageInterface $tokenStorage;
-    private RequestStack        $requestStack;
-    private RepositoryInterface $channelPoolRepository;
+    private ChannelPoolContextInterface $channelPoolContext;
 
-    public function __construct(
-        TokenStorageInterface $tokenStorage,
-        RequestStack        $requestStack,
-        RepositoryInterface $channelPoolRepository
-    )
+    public function __construct(ChannelPoolContextInterface $channelPoolContext)
     {
-        $this->tokenStorage = $tokenStorage;
-        $this->requestStack = $requestStack;
-        $this->channelPoolRepository = $channelPoolRepository;
+        $this->channelPoolContext = $channelPoolContext;
     }
 
     public function getChannelPool(): ?ChannelPoolInterface
     {
-        $request = $this->requestStack->getMasterRequest();
-
-        $user = $this->tokenStorage->getToken()->getUser();
-
-        if (false === $user instanceof AdminUserInterface) {
-            throw new \Exception("User is not an Admin user");
-        }
-
-        if (false === $user instanceof ChannelPoolsAwareInterface) {
-            return null;
-        }
-
-        $session = $request->getSession();
-        $channelPoolCode = $session->get('channel_pool');
-
-        return $this->channelPoolRepository->findOneBy(['code' => $channelPoolCode]);
+        return $this->channelPoolContext->getChannelPool();
     }
 
     public function hasChannelPool(): bool
     {
-        return null !== $this->getChannelPool();
+        return $this->channelPoolContext->hasChannelPool();
     }
 }
