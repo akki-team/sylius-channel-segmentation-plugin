@@ -20,9 +20,7 @@
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelPoolContext"
                  id="akki.sylius_channel_segmentation_plugin.context.admin_channel_pool_context" public="true">
-            <argument type="service" id="security.token_storage"/>
-            <argument type="service" id="request_stack"/>
-            <argument type="service" id="akki.repository.channel_pool"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.channel_pool_context"/>
         </service>
 
         <service id="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelPoolContextInterface"

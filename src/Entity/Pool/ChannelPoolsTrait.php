@@ -38,7 +38,12 @@ trait ChannelPoolsTrait
 
     public function hasChannelPool(ChannelPoolInterface $channelPool): bool
     {
-        return $this->channelPools->contains($channelPool);
+        foreach ($this->channelPools as $pool) {
+            if ($pool->getId() === $channelPool->getId()) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }

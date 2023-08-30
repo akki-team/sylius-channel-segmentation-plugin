@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\EventListener;
 
+use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\ChannelPoolContextInterface;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolsAwareInterface;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Exception\ChannelPoolAuthenticationException;
 use Sylius\Component\Core\Model\AdminUserInterface;
@@ -12,6 +13,13 @@ use Symfony\Component\Security\Http\Event\CheckPassportEvent;
 
 final class CheckAdminUserHasChannelPoolListener
 {
+    private ChannelPoolContextInterface $channelPoolContext;
+
+    public function __construct(ChannelPoolContextInterface $channelPoolContext)
+    {
+        $this->channelPoolContext = $channelPoolContext;
+    }
+
     public function onCheckPassport(CheckPassportEvent $event): void
     {
         $passport = $event->getPassport();
@@ -26,8 +34,7 @@ final class CheckAdminUserHasChannelPoolListener
             return;
         }
 
-        //Si l'admin user n'a pas de channel pool associé, alors on stop l'authentification
-        if (true === $user->getChannelPools()->isEmpty()) {
+        if (false === $user->hasChannelPool($this->channelPoolContext->getChannelPool())) {
             throw new ChannelPoolAuthenticationException();
         }
     }
