@@ -41,7 +41,13 @@ final class ChannelPoolContextTemplateBlockRegistry implements TemplateBlockRegi
                 return false;
             }
 
-            return $context['channel_pool'] === $channelPool->getCode();
+            $pools = $context['channel_pool'];
+
+            if (false === is_array($pools)) {
+                $pools = [$pools];
+            }
+
+            return true === in_array($channelPool->getCode(), $pools);
         });
     }
 
