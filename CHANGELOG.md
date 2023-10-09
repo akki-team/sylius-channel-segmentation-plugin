@@ -1,5 +1,11 @@
 # ChangeLog
 
+## [1.8.0] - 09/10/2023
+
+### Added
+
+- Ajout de la possibilité d'utiliser un tableau de codes de channelPool sur les events de block sylius.
+
 ## [1.7.3] - 07/08/2023
 
 ### Fixed
