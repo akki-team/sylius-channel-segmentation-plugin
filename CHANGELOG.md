@@ -1,5 +1,12 @@
 # ChangeLog
 
+## [1.9.0] - 28/11/2023
+
+### Added
+
+- Ajout de la compatibilité Sylius 1.12
+
+
 ## [1.8.0] - 09/10/2023
 
 ### Added
