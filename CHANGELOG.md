@@ -1,5 +1,15 @@
 # ChangeLog
 
+## [1.10.0] - 02/01/2023
+
+### Added
+
+- Ajout des attributs sur les traits doctrine en plus des annotations
+
+### Changed
+
+- Le plugin de segmentation n'est compatible uniquement qu'avec Sylius 1.12 minimum
+
 ## [1.9.0] - 28/11/2023
 
 ### Added
