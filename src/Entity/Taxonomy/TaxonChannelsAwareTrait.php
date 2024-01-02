@@ -19,14 +19,18 @@ trait TaxonChannelsAwareTrait
      *     inverseJoinColumns={@ORM\JoinColumn(name="channel_id", referencedColumnName="id")}
      *     )
      */
-    protected $channels;
+    #[ORM\ManyToMany(targetEntity:ChannelInterface::class)]
+    #[ORM\JoinTable(name: 'akki_taxon_channel')]
+    #[ORM\JoinColumn(name: 'taxon_id', referencedColumnName: 'id')]
+    #[ORM\InverseJoinColumn(name: 'channel_id', referencedColumnName: 'id')]
+    protected Collection|ArrayCollection $channels;
 
     public function __construct()
     {
         $this->channels = new ArrayCollection();
     }
 
-    public function getChannels(): Collection
+    public function getChannels(): Collection|ArrayCollection
     {
         return $this->channels;
     }

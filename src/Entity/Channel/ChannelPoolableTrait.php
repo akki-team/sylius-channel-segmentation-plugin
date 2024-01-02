@@ -15,5 +15,7 @@ trait ChannelPoolableTrait
      * @ORM\ManyToOne(targetEntity="Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPool", inversedBy="channels")
      * @ORM\JoinColumn(name="channel_pool_id", referencedColumnName="id")
      */
+    #[ORM\ManyToOne(targetEntity:ChannelPoolInterface::class, inversedBy: 'channels')]
+    #[ORM\JoinColumn(name: 'channel_pool_id', referencedColumnName: 'id')]
     protected ?ChannelPoolInterface $channelPool = null;
 }

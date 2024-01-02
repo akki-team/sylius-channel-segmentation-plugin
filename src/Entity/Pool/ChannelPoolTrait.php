@@ -13,6 +13,8 @@ trait ChannelPoolTrait
      * @ORM\ManyToOne(targetEntity="Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPool")
      * @ORM\JoinColumn(name="channel_pool_id", referencedColumnName="id")
      */
+    #[ORM\ManyToOne(targetEntity:ChannelPoolInterface::class)]
+    #[ORM\JoinColumn(name: 'channel_pool_id', referencedColumnName: 'id')]
     protected ?ChannelPoolInterface $channelPool = null;
 
     public function getChannelPool(): ?ChannelPoolInterface
