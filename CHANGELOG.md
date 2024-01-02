@@ -1,5 +1,11 @@
 # ChangeLog
 
+## [1.10.1] - 02/01/2023
+
+### Fixed
+
+- Correction d'un warning doctrine où la liaison entre l'entité Channel et ChannelPool était mal configurée
+
 ## [1.10.0] - 02/01/2023
 
 ### Added
