@@ -74,5 +74,14 @@
                  extended_type="Sylius\Bundle\GridBundle\Form\Type\Filter\EntityFilterType"/>
         </service>
 
+        <service
+                class="Akki\Plugin\SyliusChannelSegmentationPlugin\Form\Type\Customer\CustomerCheckoutGuestTypeExtension"
+                id="akki.sylius_channel_segmentation_plugin.form.type.customer.customer_checkout_guest_type_extension">
+            <argument type="service" id="sylius.repository.customer"/>
+            <argument type="service" id="sylius.factory.customer"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.channel_pool_context"/>
+            <tag name="form.type_extension"
+                 extended_type="Sylius\Bundle\CoreBundle\Form\Type\Customer\CustomerCheckoutGuestType"/>
+        </service>
     </services>
 </container>
