@@ -1,42 +1,41 @@
 {
-    "name": "akki/sylius-channel-segmentation-plugin",
-    "description": "A plugin to add user pools handling.",
-    "type": "sylius-plugin",
-    "keywords": [
-        "sylius",
-        "sylius-plugin"
-    ],
-    "license": "proprietary",
-    "require": {
-        "php": ">=8.1",
-        "sylius/sylius": "^1.12"
-    },
-    "require-dev": {
-        "bitbag/cms-plugin": "^4.0",
-        "bitbag/elasticsearch-plugin": "^3.2"
-    },
-    "config": {
-        "sort-packages": true,
-        "allow-plugins": {
-            "dealerdirect/phpcodesniffer-composer-installer": false,
-            "phpstan/extension-installer": true,
-            "symfony/flex": true,
-            "symfony/thanks": false
-        }
-    },
-    "extra": {
-    },
-    "autoload": {
-        "psr-4": {
-            "Akki\\Plugin\\SyliusChannelSegmentationPlugin\\": "src/",
-            "Tests\\Akki\\Plugin\\SyliusChannelSegmentationPlugin\\": "tests/"
-        }
-    },
-    "autoload-dev": {
-        "classmap": [
-
-        ]
-    },
-    "scripts": {
+  "name": "akki/sylius-channel-segmentation-plugin",
+  "description": "A plugin to add user pools handling.",
+  "type": "sylius-plugin",
+  "keywords": [
+    "sylius",
+    "sylius-plugin"
+  ],
+  "license": "proprietary",
+  "require": {
+    "php": ">=8.1",
+    "sylius/sylius": "^1.11 || ^1.12"
+  },
+  "require-dev": {
+    "bitbag/cms-plugin": "^4.0",
+    "bitbag/elasticsearch-plugin": "^3.2"
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": false,
+      "phpstan/extension-installer": true,
+      "symfony/flex": true,
+      "symfony/thanks": false
     }
+  },
+  "extra": {
+  },
+  "autoload": {
+    "psr-4": {
+      "Akki\\Plugin\\SyliusChannelSegmentationPlugin\\": "src/",
+      "Tests\\Akki\\Plugin\\SyliusChannelSegmentationPlugin\\": "tests/"
+    }
+  },
+  "autoload-dev": {
+    "classmap": [
+    ]
+  },
+  "scripts": {
+  }
 }
