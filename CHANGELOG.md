@@ -1,5 +1,13 @@
 # ChangeLog
 
+## [1.10.2] - 08/01/2023
+
+### Fixed
+
+- Remise en place de la compatibilité Sylius 1.11
+- Correction d'un bug où il était possible qu'un customer n'ait pas de ChannelPool d'associé si la commande est
+  effectuée en mode GUEST
+
 ## [1.10.1] - 02/01/2023
 
 ### Fixed
@@ -22,7 +30,6 @@
 
 - Ajout de la compatibilité Sylius 1.12
 
-
 ## [1.8.0] - 09/10/2023
 
 ### Added
@@ -35,7 +42,6 @@
 
 - Correction d'un bug où le validator ne fonctionnait pas correctement lors de la modification d'une entité.
 
-
 ## [1.7.2] - 03/08/2023
 
 ### Fixed
@@ -46,16 +52,18 @@
 
 ### Fixed
 
-- Correction d'un bug où on souhaitait charger le slugAwareMetadataLoader alors que la segmentation des slugs n'est pas activé.
-
+- Correction d'un bug où on souhaitait charger le slugAwareMetadataLoader alors que la segmentation des slugs n'est pas
+  activé.
 
 ## [1.7.0] - 02/08/2023
 
 ### Added
 
 - Le slug peut désormais être segmenté en BDD et au niveau des formulaires.
-- Le plugin est désormais capable de détecter le plugin bitbag/elasticsearch-plugin pour gérer la recherche du slug des taxons
-- Amélioration du changement de context BO. On est maintenant redirigé sur le bon nom de domaine pour simplifier la gestion du context mais également la fonctionnalité d'impersonification
+- Le plugin est désormais capable de détecter le plugin bitbag/elasticsearch-plugin pour gérer la recherche du slug des
+  taxons
+- Amélioration du changement de context BO. On est maintenant redirigé sur le bon nom de domaine pour simplifier la
+  gestion du context mais également la fonctionnalité d'impersonification
 
 ### Fixed
 
@@ -67,14 +75,12 @@
 
 - [SEG-6] Ajout du SettableChannelContext pour pouvoir modifier manuellement le channel d'exécution.
 
-
-
 ## [1.5.3] - 13/07/2023
 
 ### Fixed
 
-- Correction d'un bug lorsque l'on souhaite récupérer le ChannelPool dans un context admin mais que l'utilisateur n'est pas connecté.
-
+- Correction d'un bug lorsque l'on souhaite récupérer le ChannelPool dans un context admin mais que l'utilisateur n'est
+  pas connecté.
 
 ## [1.5.2] - 10/07/2023
 
@@ -90,15 +96,18 @@
 
 ### Fixed
 
-- Correction d'un bug où le ChannelPool ne portait pas le ChannelsAwareInterface et permettait donc de modifier par exemple les comptes clients.
-- Correction d'un bug qui déclenche une exception si le context est utilisé dans une commande car l'objet request est null.
+- Correction d'un bug où le ChannelPool ne portait pas le ChannelsAwareInterface et permettait donc de modifier par
+  exemple les comptes clients.
+- Correction d'un bug qui déclenche une exception si le context est utilisé dans une commande car l'objet request est
+  null.
 - Correction d'une mauvaise liaison d'entité.
 
 ## [1.5.0] - 07/07/2023
 
 ### Added
 
-- Mise en place d'un EventListener pour retirer les taxons dans l'arbre de taxons qui ne font pas parti du ChannelPool choisi.
+- Mise en place d'un EventListener pour retirer les taxons dans l'arbre de taxons qui ne font pas parti du ChannelPool
+  choisi.
 - Ajout d'une contrainte sur le ChannelChoiceType pour forcer à sélectionner au moins un Channel.
 
 ## [1.4.3] - 04/07/2023
@@ -107,7 +116,6 @@
 
 - Correction d'un bug où il n'était plus possible de modifier un channel car le champ ChannelPool n'est pas multiple.
 - Suppression d'un event inutile sur la page de gestions d'un canal.
-
 
 ## [1.4.2] - 03/07/2023
 
@@ -120,8 +128,8 @@
 ### Fixed
 
 - Correction d'un bug qui empêchait de modifier les pools de channels sur un administrateur depuis l'administration.
-- Correction d'un bug qui faisait perdre les pools de channels d'un administrateur si un autre le modifiait (dans le cas où ils ne partagent pas les mêmes pools).
-
+- Correction d'un bug qui faisait perdre les pools de channels d'un administrateur si un autre le modifiait (dans le cas
+  où ils ne partagent pas les mêmes pools).
 
 ## [1.4.0] - 23/06/2023
 
