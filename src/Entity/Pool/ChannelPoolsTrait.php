@@ -10,7 +10,7 @@ use Doctrine\Common\Collections\Collection;
 
 trait ChannelPoolsTrait
 {
-    protected Collection $channelPools;
+    protected Collection|ArrayCollection|null $channelPools;
 
     public function __construct()
     {

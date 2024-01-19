@@ -6,6 +6,7 @@ namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\AdminUser;
 
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Channel\ChannelPoolInterface;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Entity\Pool\ChannelPoolsTrait;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -21,9 +22,9 @@ trait AdminUserPoolableTrait
      *     inverseJoinColumns={@ORM\JoinColumn(name="channel_pool_id", referencedColumnName="id")}
      *     )
      */
-    #[ORM\ManyToMany(targetEntity:ChannelPoolInterface::class)]
+    #[ORM\ManyToMany(targetEntity: ChannelPoolInterface::class)]
     #[ORM\JoinTable(name: 'akki_admin_user_channel_pool')]
     #[ORM\JoinColumn(name: 'admin_user_id', referencedColumnName: 'id')]
     #[ORM\InverseJoinColumn(name: 'channel_pool_id', referencedColumnName: 'id')]
-    protected Collection $channelPools;
+    protected Collection|ArrayCollection|null $channelPools;
 }
