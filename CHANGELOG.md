@@ -1,5 +1,11 @@
 # ChangeLog
 
+## [1.10.3] - 19/01/2023
+
+### Fixed
+
+- Correction typage des collections dans les traits
+
 ## [1.10.2] - 08/01/2023
 
 ### Fixed
