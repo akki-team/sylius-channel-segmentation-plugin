@@ -35,17 +35,6 @@ akki_channel_segmentation_plugin:
   resource: "@AkkiSyliusChannelSegmentationPlugin/Resources/config/routing.yaml"
 ```
 
-Modifier également le provider par défaut pour les shop_user dans le fichier `config/packages/security.yaml` en
-configurant de la manière suivante :
-
-```yaml
-security:
-  enable_authenticator_manager: true
-  providers:
-    sylius_shop_user_provider:
-      id: akki.sylius_channel_segmentation_plugin.security.user_channel_pool_provider
-```
-
 \
 Installer la segmentation sur l'entité `App\Entity\Channel\Channel.php` :
 

@@ -1,11 +1,5 @@
 imports:
-    - { resource: "packages/packages.yaml" }
+  - { resource: "packages/packages.yaml" }
 
 parameters:
-  akki_validation_group: [sylius, akki]
-
-security:
-  enable_authenticator_manager: true
-  providers:
-    sylius_shop_user_provider:
-      id: akki.sylius_channel_segmentation_plugin.security.user_channel_pool_provider
+  akki_validation_group: [ sylius, akki ]
