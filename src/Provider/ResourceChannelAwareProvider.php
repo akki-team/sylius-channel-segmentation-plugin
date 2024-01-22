@@ -55,7 +55,9 @@ final class ResourceChannelAwareProvider implements ResourceChannelAwareProvider
             }
         }
 
-        $this->inspected = [];
+        if (true === $this->isPrimaryResource($resource)) {
+            $this->stopInspection();
+        }
 
         return null;
     }
@@ -75,5 +77,10 @@ final class ResourceChannelAwareProvider implements ResourceChannelAwareProvider
     private function isResourceAlreadyInspected(ResourceInterface $resource): bool
     {
         return true === in_array(get_class($resource), $this->inspected);
+    }
+
+    private function isPrimaryResource(ResourceInterface $resource): bool
+    {
+        return false === empty($this->inspected) && get_class($resource) === $this->inspected[0];
     }
 }
