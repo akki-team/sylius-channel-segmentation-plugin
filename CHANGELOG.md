@@ -1,5 +1,11 @@
 # ChangeLog
 
+## [1.11.0] - 22/01/2023
+
+### Changed
+
+- Le UserChannelPoolProvider décore désormais le provider par défaut de Sylius.
+
 ## [1.10.3] - 19/01/2023
 
 ### Fixed
