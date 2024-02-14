@@ -1,5 +1,11 @@
 # ChangeLog
 
+## [1.11.2] - 14/02/2023
+
+### Fixed
+
+- Suppression du champs ChannelPool devenu inutile dans le formulaire d'édition d'un Customer
+
 ## [1.11.1] - 22/01/2023
 
 ### Fixed
