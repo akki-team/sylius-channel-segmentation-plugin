@@ -1,0 +1,12 @@
+<container xmlns="http://symfony.com/schema/dic/services">
+    <services>
+
+        <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Factory\CustomerFactory"
+                 id="akki.sylius_channel_segmentation_plugin.factory.customer_factory"
+                 decorates="sylius.factory.customer" decoration-priority="1000">
+            <argument type="service" id=".inner"/>
+            <argument type="service" id="akki.sylius_channel_segmentation_plugin.context.channel_pool_context"/>
+        </service>
+
+    </services>
+</container>
