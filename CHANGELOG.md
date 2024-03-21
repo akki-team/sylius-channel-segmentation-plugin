@@ -1,30 +1,37 @@
 # ChangeLog
 
-## [1.11.2] - 14/02/2023
+## [1.11.3] - 21/03/2024
+
+### Fixed
+
+- Correction d'un bug où il était impossible de trouver le bon customer depuis l'Api
+- Correction d'un bug où le channelPool n'est pas initialisé via l'api lors de la création d'un nouveau customer
+
+## [1.11.2] - 14/02/2024
 
 ### Fixed
 
 - Suppression du champs ChannelPool devenu inutile dans le formulaire d'édition d'un Customer
 
-## [1.11.1] - 22/01/2023
+## [1.11.1] - 22/01/2024
 
 ### Fixed
 
 - Correction typage des collections dans les traits
 
-## [1.11.0] - 22/01/2023
+## [1.11.0] - 22/01/2024
 
 ### Changed
 
 - Le UserChannelPoolProvider décore désormais le provider par défaut de Sylius.
 
-## [1.10.3] - 19/01/2023
+## [1.10.3] - 19/01/2024
 
 ### Fixed
 
 - Correction typage des collections dans les traits
 
-## [1.10.2] - 08/01/2023
+## [1.10.2] - 08/01/2024
 
 ### Fixed
 
@@ -32,13 +39,13 @@
 - Correction d'un bug où il était possible qu'un customer n'ait pas de ChannelPool d'associé si la commande est
   effectuée en mode GUEST
 
-## [1.10.1] - 02/01/2023
+## [1.10.1] - 02/01/2024
 
 ### Fixed
 
 - Correction d'un warning doctrine où la liaison entre l'entité Channel et ChannelPool était mal configurée
 
-## [1.10.0] - 02/01/2023
+## [1.10.0] - 02/01/2024
 
 ### Added
 
