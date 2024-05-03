@@ -1,5 +1,11 @@
 # ChangeLog
 
+## [1.11.4] - 03/05/2024
+
+### Changed
+
+- Tous les filtres peuvent désormais être appliqué dans les requêtes de grid
+
 ## [1.11.3] - 21/03/2024
 
 ### Fixed
