@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Grid\Filtering;
 
-use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelContextInterface;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminUserContextInterface;
 use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\ContextInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Grid\Data\DataSourceInterface;
 use Sylius\Component\Grid\Definition\Grid;
 use Sylius\Component\Grid\Filtering\FiltersApplicatorInterface;
@@ -48,7 +46,6 @@ final class ChannelPoolFiltersApplicator implements FiltersApplicatorInterface
         foreach ($this->filters as $filter) {
             if (true === $filter->supports($class)) {
                 $filter->apply($dataSource);
-                break;
             }
         }
     }
