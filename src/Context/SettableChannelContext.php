@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusChannelSegmentationPlugin\Context;
 
-use Sylius\Component\Channel\Context\ChannelNotFoundException;
+use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 
 final class SettableChannelContext implements SettableChannelContextInterface
 {
+    private ChannelInterface|null $channel = null;
+
     public function __construct(
-        private ?ChannelInterface $channel = null
+        private readonly ChannelContextInterface $decorated
     )
     {
     }
@@ -18,7 +20,7 @@ final class SettableChannelContext implements SettableChannelContextInterface
     public function getChannel(): ChannelInterface
     {
         if (null === $this->channel) {
-            throw new ChannelNotFoundException();
+            return $this->decorated->getChannel();
         }
 
         return $this->channel;
