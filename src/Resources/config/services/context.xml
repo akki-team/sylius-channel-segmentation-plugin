@@ -44,8 +44,9 @@
                  alias="akki.sylius_channel_segmentation_plugin.context.admin_user_context"/>
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\SettableChannelContext"
-                 id="akki.sylius_channel_segmentation_plugin.context.settable_channel_context">
-            <tag name="sylius.context.channel" priority="255"/>
+                 id="akki.sylius_channel_segmentation_plugin.context.settable_channel_context"
+                 decorates="sylius.context.channel" decoration-priority="512" public="false">
+            <argument type="service" id=".inner"/>
         </service>
 
         <service id="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\SettableChannelContextInterface"
