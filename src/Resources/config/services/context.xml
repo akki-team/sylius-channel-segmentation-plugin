@@ -45,7 +45,7 @@
 
         <service class="Akki\Plugin\SyliusChannelSegmentationPlugin\Context\SettableChannelContext"
                  id="akki.sylius_channel_segmentation_plugin.context.settable_channel_context"
-                 decorates="sylius.context.channel" decoration-priority="512" public="false">
+                 decorates="sylius.context.channel" decoration-priority="128" public="false">
             <argument type="service" id=".inner"/>
         </service>
 
