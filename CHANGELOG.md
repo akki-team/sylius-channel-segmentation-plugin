@@ -1,5 +1,11 @@
 # ChangeLog
 
+## [1.12.0] - 12/06/2024
+
+### Changed
+
+- Le SettableChannelContext est désormais un décorateur afin de se déclencher avant le CachedPerRequestChannelContext
+
 ## [1.11.4] - 03/05/2024
 
 ### Changed
