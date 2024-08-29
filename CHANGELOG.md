@@ -1,5 +1,11 @@
 # ChangeLog
 
+## [1.12.1] - 29/08/2024
+
+### Fixed
+
+- Correction d'un bug où la vérification des droits sur une entité ne fonctionne pas si l'entité n'existe pas.
+
 ## [1.12.0] - 12/06/2024
 
 ### Changed
