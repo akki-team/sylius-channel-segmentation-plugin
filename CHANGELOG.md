@@ -1,5 +1,11 @@
 # ChangeLog
 
+## [1.12.2] - 10/12/2024
+
+### Fixed
+
+- Correction d'un bug où il n'était plus possible d'utiliser le ChannelChoiceType en non multiple.
+
 ## [1.12.1] - 29/08/2024
 
 ### Fixed
