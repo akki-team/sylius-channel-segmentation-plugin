@@ -8,15 +8,12 @@ use Akki\Plugin\SyliusChannelSegmentationPlugin\Context\AdminChannelContextInter
 use Doctrine\Common\Collections\Collection;
 use Sylius\Bundle\ChannelBundle\Form\Type\ChannelChoiceType;
 use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Channel\Model\ChannelsAwareInterface;
-use Sylius\Component\Resource\Repository\RepositoryInterface;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\Choice;
 use Symfony\Component\Validator\Constraints\Count;
 
 final class ChannelChoiceTypeExtension extends AbstractTypeExtension
@@ -30,13 +27,17 @@ final class ChannelChoiceTypeExtension extends AbstractTypeExtension
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        if (false === $options['multiple']) {
+            return;
+        }
+
         $builder
             ->addEventListener(FormEvents::SUBMIT, function (FormEvent $event) {
 
                 /** @var Collection $collection */
                 $collection = $event->getForm()->getData();
 
-                //On récupère les channels qui ne sont pas connues du context de l'utilisateur connecté afin d'être sûr qu'ils soient bien pris en compte à la sauvegarde.
+                //On récupère les channels qui ne sont pas connus du context de l'utilisateur connecté afin d'être sûr qu'ils soient bien pris en compte à la sauvegarde.
                 $immutableChannels = array_filter($collection->toArray(), function (ChannelInterface $channel) {
                     return false === in_array($channel, $this->adminChannelContext->getChannels());
                 });
