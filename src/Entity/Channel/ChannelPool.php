@@ -12,13 +12,13 @@ use Sylius\Component\Channel\Model\ChannelsAwareInterface;
 
 class ChannelPool implements ChannelPoolInterface, ChannelsAwareInterface
 {
-    protected int $id;
+    protected ?int $id = null;
 
-    protected string $code;
+    protected ?string $code = null;
 
-    protected string $name;
+    protected ?string $name = null;
 
-    protected Collection $channels;
+    protected Collection|ArrayCollection $channels;
 
     public function __construct()
     {
@@ -30,7 +30,7 @@ class ChannelPool implements ChannelPoolInterface, ChannelsAwareInterface
         return $this->id;
     }
 
-    public function getCode(): string
+    public function getCode(): ?string
     {
         return $this->code;
     }
@@ -40,7 +40,7 @@ class ChannelPool implements ChannelPoolInterface, ChannelsAwareInterface
         $this->code = $code;
     }
 
-    public function getName(): string
+    public function getName(): ?string
     {
         return $this->name;
     }
