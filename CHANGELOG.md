@@ -1,5 +1,11 @@
 # ChangeLog
 
+## [1.14.1] - 01/08/2025
+
+### Fixed
+
+- Correction d'un bug où le champ ChannelPool est inclus sur la page customer alors qu'il n'est pas dans le formulaire.
+
 ## [1.14.0] - 05/05/2025
 
 ### Added
