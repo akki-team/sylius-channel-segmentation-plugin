@@ -1,5 +1,11 @@
 # ChangeLog
 
+## [1.14.2] - 01/08/2025
+
+### Fixed
+
+- fix: Correction d'un bug sur un mauvais typage du ChannelPool.
+
 ## [1.14.1] - 01/08/2025
 
 ### Fixed
