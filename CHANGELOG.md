@@ -1,5 +1,11 @@
 # ChangeLog
 
+## [1.14.3] - 25/09/2025
+
+### Fixed
+
+- fix: Ajout du cascade persist sur le ChannelPoolTrait afin de pouvoir créer un channelPool depuis l'entité persisté
+
 ## [1.14.2] - 01/08/2025
 
 ### Fixed
